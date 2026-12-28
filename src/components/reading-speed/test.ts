@@ -56,7 +56,7 @@ if (root) {
     passageTitle.textContent = passage.title;
     // The passage goes into the page only now.
     passageBody.innerHTML = paragraphsHtml();
-    $('[data-running]').textContent = mode === 'aloud' ? 'Timer running · read aloud' : 'Timer running · read silently';
+    $('[data-running]').textContent = mode === 'aloud' ? 'Timer running, read aloud' : 'Timer running, read silently';
     done.disabled = true;
     show('read', passageBox);
     track('reading_speed_start', { level: passage.level, mode, passage: passage.id });

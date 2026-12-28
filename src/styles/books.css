@@ -1,0 +1,48 @@
+/* One kit for every book on the site. A spine is the same element whether it stands on the shelf (home page,
+   wide screens), lies flat in a stack (phones) or runs across the top of its tool's page: --along points from
+   the head of the spine to its foot, --across over its thickness, and sizes are logical. Each book sets
+   --cloth (its color), --on (the color of its title) and one finish. */
+.sp { --along: to right; --across: to bottom; writing-mode: horizontal-tb; position: relative; display: flex; align-items: center; background-color: var(--cloth); color: var(--on); }
+@media (min-width: 640px) { .sp.stands { --along: to bottom; --across: to right; --tick-edge: inset(0 calc(100% - 9px) 0 0); writing-mode: vertical-rl; } }
+/* The joint along each long edge, where the boards fold round the pages. */
+.sp::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(var(--across), rgba(0, 0, 0, .26), rgba(255, 255, 255, .2) 3px, rgba(255, 255, 255, .05) 9px, transparent 12px calc(100% - 13px), rgba(0, 0, 0, .06) calc(100% - 10px), rgba(0, 0, 0, .2) calc(100% - 3px), rgba(0, 0, 0, .34)); }
+
+/* Finishes. --foil is the color of the lines pressed into the cloth. */
+.sp { --foil: var(--on); }
+.sp.stories, .sp.words { --foil: #FFCB2E; }
+.sp.understanding { --foil: #FFFFFF; }
+/* Woven book cloth. */
+.sp-cloth, .sp-rules, .sp-label { background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px); }
+/* Foil lines at the head, and above the label at the foot. */
+.sp-rules::before { --foot: calc(62 * var(--u, 1.1px)); content: ''; position: absolute; inset: 0; background: linear-gradient(var(--along), transparent 12px, var(--foil) 12px 17px, transparent 17px 21px, var(--foil) 21px 23px, transparent 23px calc(100% - var(--foot) - 11px), var(--foil) calc(100% - var(--foot) - 11px) calc(100% - var(--foot) - 9px), transparent calc(100% - var(--foot) - 9px) calc(100% - var(--foot) - 5px), var(--foil) calc(100% - var(--foot) - 5px) calc(100% - var(--foot)), transparent calc(100% - var(--foot))); }
+/* Raised cords, as on a sewn binding: two at the head, two above the label. */
+.sp-ribs::before { --foot: calc(62 * var(--u, 1.1px)); --lit: rgba(255, 255, 255, .42); --mid: rgba(255, 255, 255, .14); --low: rgba(0, 0, 0, .42); content: ''; position: absolute; inset: 0;
+  background: linear-gradient(var(--along), transparent 14px, var(--lit) 14px 16px, var(--mid) 16px 21px, var(--low) 21px 24px, transparent 24px 34px, var(--lit) 34px 36px, var(--mid) 36px 41px, var(--low) 41px 44px, transparent 44px calc(100% - var(--foot) - 30px), var(--lit) calc(100% - var(--foot) - 30px) calc(100% - var(--foot) - 28px), var(--mid) calc(100% - var(--foot) - 28px) calc(100% - var(--foot) - 23px), var(--low) calc(100% - var(--foot) - 23px) calc(100% - var(--foot) - 20px), transparent calc(100% - var(--foot) - 20px) calc(100% - var(--foot) - 10px), var(--lit) calc(100% - var(--foot) - 10px) calc(100% - var(--foot) - 8px), var(--mid) calc(100% - var(--foot) - 8px) calc(100% - var(--foot) - 3px), var(--low) calc(100% - var(--foot) - 3px) calc(100% - var(--foot)), transparent calc(100% - var(--foot))); }
+/* A paperback, creased where it has been opened. */
+.sp-paper::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--across), transparent 26%, rgba(255, 255, 255, .28) 26% calc(26% + 1px), transparent calc(26% + 1px) 76%, rgba(255, 255, 255, .2) 76% calc(76% + 1px), transparent calc(76% + 1px)); }
+/* Half one code, half the other: the book about telling them apart. */
+.sp-halves::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--along), transparent calc(100% - 74px), #FFFFFF calc(100% - 74px) calc(100% - 68px), #1F55A5 calc(100% - 68px)); }
+/* A stopwatch's ticks down one edge. */
+.sp-ticks::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(var(--along), #1C2150 0 2px, transparent 2px 7px); clip-path: var(--tick-edge, inset(0 0 calc(100% - 9px) 0)); }
+
+/* What is printed on a spine. */
+.sp > * { position: relative; }
+.sp-emblem { flex: none; display: block; }
+.sp-title { display: block; flex: 1; min-width: 0; min-height: 0; text-align: center; white-space: nowrap; }
+.sp-title > span { display: block; }
+.face-roman { font-family: var(--font-display); font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.face-italic { font-family: var(--font-display); font-weight: 700; font-style: italic; line-height: 1.12; }
+.face-sans { font-family: var(--font-body); font-weight: 700; line-height: 1.12; }
+.face-narrow { font-family: var(--font-spine); font-weight: 800; line-height: 1; letter-spacing: .01em; }
+/* The title pasted on as a paper label. */
+.sp-label .sp-title { background: #FFFFFF; color: #1C2150; box-shadow: 0 0 0 2px #FFFFFF, inset 0 0 0 1.5px #1C2150; }
+/* The library's own label at the foot: the grades the tool is for. */
+.sp-grades { flex: none; writing-mode: horizontal-tb; display: grid; place-items: center; background: #FFFFFF; color: #1C2150; font: 700 1rem/1 var(--font-body); white-space: nowrap; box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.sp.fluency .sp-grades { background: #FFCB2E; }
+
+/* Covers: a drawing on the book's cloth, and a white panel with the title and what students do. */
+.cover { display: flex; flex-direction: column; background: var(--cloth); }
+.cover-art { display: block; width: 100%; height: auto; flex: none; }
+.cover-panel { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 14px 12px; background: #FFFFFF; color: #1C2150; }
+.cover-title { font: 800 1.25rem/1.15 var(--font-display); }
+.cover-line { font: 400 1rem/1.35 var(--font-body); }

@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import WordBuilder from '../../../components/word-builder/WordBuilder.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -51,18 +52,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Word Builder" crumbs={[['Prefix and Suffix Word Builder']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="word-builder" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Word building · Prefixes, suffixes and roots</span>
-      <h1><span class="h1-line">Prefix and Suffix</span> <span class="h1-line"><span class="hl">Word Builder</span></span></h1>
-      <p class="lede">Add a prefix or a suffix to a base word and see what you make. This free word builder shows the finished word, how its spelling changes, what each part means and what the whole word means. It has three levels for grades 2–8.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/word-builder/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <WordBuilder />
+
+    <ToolAbout slug="word-builder">Add a prefix or a suffix to a base word and see what you make. This free word builder shows the finished word, how its spelling changes, what each part means and what the whole word means. It has three levels for grades 2–8.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/word-builder/activity/', name: 'Prefix and Suffix Worksheet', text: 'One printable page: break eight words into parts, build six words and match six prefixes.' },

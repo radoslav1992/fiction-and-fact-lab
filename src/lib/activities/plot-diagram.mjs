@@ -17,7 +17,7 @@ const round = buildRound(WORKSHEET_TALE, WORKSHEET_ROUND);
 const { tale, cards } = round;
 const climax = climaxOf(tale);
 const letterOf = card => 'ABCDEFGH'[cards.indexOf(card)];
-const stageKey = STAGES.map(stage => `${stage.number} ${stage.name}`).join(' · ');
+const stageKey = STAGES.map(stage => `${stage.number} ${stage.name}`).join(', ');
 // The stages that hold two events, for the hint ("one stage has two events").
 const doubles = STAGES.filter(stage => eventsFor(tale, stage.id).length === 2);
 const COUNT = ['No stage has', 'One stage has', 'Two stages have', 'Three stages have'];

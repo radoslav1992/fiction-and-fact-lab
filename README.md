@@ -92,10 +92,11 @@ file. `tests/llms.test.mjs` fails if a tool or worksheet is missing from it.
 | `src/pages/listen/index.astro`, `src/pages/book.astro`, `src/pages/favorites.astro`, `src/styles/listen.css` | The Listen pages and their styles |
 | `src/components/listen/ContinueShelf.astro` | The "Continue listening" shelf, opened before the first paint when this browser has saved progress |
 | `src/layouts/Layout.astro` | Head, navigation, breadcrumbs (BreadcrumbList JSON-LD), footer, consent and the Google tag |
-| `src/components/` | Shared pieces: `Faq` (with FAQPage JSON-LD), `ClassroomShare`, `ConsentDefaults`, `ConsentBanner`, `LearningApps`, `NextLabs`, `LinkSnippet`, `LibraryCard` |
-| `src/lib/library-card.mjs` | The library-card picture used on the home page and in the Open Graph image |
+| `src/components/` | Shared pieces: `Faq` (with FAQPage JSON-LD), `ClassroomShare`, `ConsentDefaults`, `ConsentBanner`, `LearningApps`, `NextLabs`, `LinkSnippet`, `Shelf` (the home page's shelf), `Spine` (one book), `ToolHead` (the band at the top of a tool page) and `ToolAbout` (what the tool is, below it) |
+| `src/lib/books.mjs`, `src/lib/covers.mjs`, `src/lib/crowded-shelf.mjs`, `src/styles/books.css` | Each tool as a book: its size, binding and lettering, its cover drawing and emblem, the packed shelf on the Listen pages, and the styles of a spine |
 | `src/lib/learning-apps.mjs` | Sister apps shown in the footer and on the home page (this site is `reading`) |
-| `src/styles/global.css` | The look: paper, indigo ink, highlighter yellow, and the fact (teal) and opinion (pink) colors |
+| `src/styles/global.css` | The look: white pages, navy ink, a yellow wall, and one color per group of tools (orange stories, blue understanding, navy words, white fluency). Fact is blue and opinion is yellow |
+| `src/styles/game.css` | The parts all the games share: levels, progress, question, answers, feedback, results |
 | `scripts/` | `check-build.mjs`, `llms.mjs`, `og-image.mjs` |
 | `tests/` | One file per tool, plus `activities`, `listen`, `config`, `llms` |
 
@@ -193,14 +194,15 @@ play a chapter after the first deploy.
 
 ## Fonts
 
-Headings are set in Literata and text in Atkinson Hyperlegible, both from Google Fonts with
-`display=swap`. To keep text from re-wrapping when the web fonts arrive, `global.css` defines local fallback
-fonts with `size-adjust`: Arial for Atkinson Hyperlegible, and Georgia (or Times New Roman where there is no
-Georgia) for Literata. The values are the web font's width divided by the local font's, measured in Chromium
-with Playwright on this site's own text: against Liberation Sans and Liberation Serif (the same widths as
-Arial and Times New Roman) and Gelasio (the same widths as Georgia). Per-paragraph differences of a percent
-or two remain, so an occasional line can still re-wrap. Widths in `ch` units are avoided, because a `ch`
-changes with the font. If a font or a weight changes, measure again.
+Headings are set in Literata, text in Andika (made for people who are learning to read) and some of the book
+spines on the home page in Sofia Sans Extra Condensed. The files are Latin subsets in `public/fonts/`, with
+their license in `OFL.txt`, and load with `font-display: swap`; the two used first are preloaded. Nothing is
+loaded from another site. To keep text from re-wrapping when the web fonts arrive, `global.css` defines local
+fallback fonts with `size-adjust`: Arial for Andika, and Times New Roman Bold for Literata. The values are the
+web font's width divided by the local font's, measured in Chromium on Liberation Sans and Liberation Serif
+(the same widths as Arial and Times New Roman). Widths in `ch` units are avoided, because a `ch` changes with
+the font. The story mountain breaks its own lines, so `plot-diagram-view.mjs` holds the width of every
+character of these fonts. If a font or a weight changes, measure again.
 
 ## Deploy (Cloudflare Workers static assets)
 

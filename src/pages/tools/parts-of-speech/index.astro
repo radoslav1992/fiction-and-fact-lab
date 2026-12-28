@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PartsOfSpeechGame from '../../../components/parts-of-speech/PartsOfSpeechGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -52,18 +53,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Parts of Speech" crumbs={[['Parts of Speech Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="parts-of-speech" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Grammar game · Parts of speech</span>
-      <h1><span class="h1-line">Parts of <span class="hl">Speech</span></span> <span class="h1-line">Game</span></h1>
-      <p class="lede">Tap the words in a sentence and say what job each one does: noun, verb, adjective, adverb and more. This free game has three levels for grades 2–8 and gives the reason for every word after you check.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/parts-of-speech/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <PartsOfSpeechGame />
+
+    <ToolAbout slug="parts-of-speech">Tap the words in a sentence and say what job each one does: noun, verb, adjective, adverb and more. This free game has three levels for grades 2–8 and gives the reason for every word after you check.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/parts-of-speech/activity/', name: 'Parts of Speech Worksheet', text: 'One printable page: mark eight sentences, sort twelve words and write two sentences.' },
@@ -76,10 +70,10 @@ const app = {
         <h2>The eight parts of speech</h2>
         <p>Every word in a sentence has a job. A part of speech is the name of that job. Grammar books usually list eight: noun, pronoun, verb, adjective, adverb, preposition, conjunction and interjection. This game has eight labels as well. Seven come from that list. The eighth is <strong>article</strong>, for the words a, an and the. Interjections, such as “wow” and “ouch”, are not in the game because they stand apart from the rest of a sentence.</p>
       </div>
-      <div class="table-wrap pos-parts">
+      <div class="table-wrap stack pos-parts">
         <table>
           <thead><tr><th scope="col">Part of speech</th><th scope="col">What it does</th><th scope="col">Examples from the game</th></tr></thead>
-          <tbody>{PARTS.map(part => <tr><th scope="row"><Fragment set:html={chipHtml(part.id)} /></th><td>{part.definition}</td><td>{examples(part.id)}</td></tr>)}</tbody>
+          <tbody>{PARTS.map(part => <tr><th scope="row"><Fragment set:html={chipHtml(part.id)} /></th><td>{part.definition}</td><td data-th="Examples">{examples(part.id)}</td></tr>)}</tbody>
         </table>
       </div>
     </section>

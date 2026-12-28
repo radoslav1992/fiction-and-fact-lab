@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import { tools, toolGroups, toolCount } from '../../lib/labs.mjs';
 import { activities } from '../../lib/activities.mjs';
+import { bookBySlug } from '../../lib/books.mjs';
+import { coverArt } from '../../lib/covers.mjs';
 
 const title = 'Reading Tools: Free Interactive Practice for Grades 2–8';
 const description = 'Free interactive reading tools for grades 2–8, each with a printable worksheet and a teacher answer key. They run in the browser with no sign-up or ads.';
@@ -19,29 +21,33 @@ const itemList = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
   <div class="wrap">
     <div class="page-intro">
-      <span class="eyebrow">All tools</span>
       <h1>Reading tools for grades 2–8</h1>
       <p class="lede">{toolCount[0].toUpperCase() + toolCount.slice(1)} free tools for reading and English lessons, in four groups. Each one is something students do, with feedback as they go, and each comes with a one-page worksheet and an answer key.</p>
     </div>
 
     {toolGroups.map(group => (
-      <section class="section tool-group" aria-labelledby={`group-${group.id}`}>
-        <h2 id={`group-${group.id}`}>{group.name}</h2>
-        <p class="muted tool-group-about">{group.about}</p>
-        <div class="tool-cards">
+      <section class="group" data-code={group.id} aria-labelledby={`group-${group.id}`}>
+        <div class="group-head">
+          <h2 id={`group-${group.id}`}>{group.name}</h2>
+          <p>{group.about}</p>
+        </div>
+        <ul class="shelfmarks">
           {group.tools.map(tool => {
-            const act = activityFor(tool.slug);
+            const act = activityFor(tool.slug), book = bookBySlug(tool.slug);
             return (
-              <article class="card">
-                <span class="eyebrow">{tool.kind}</span>
-                <h3><a href={`/tools/${tool.slug}/`}>{tool.name}</a></h3>
-                <p>{tool.blurb}</p>
-                {act && <p class="muted tool-meta">{act.grade} · {act.minutes}-minute classroom activity · Common Core {act.standards.join(', ')}</p>}
-                <p class="page-actions"><a class="btn primary" href={`/tools/${tool.slug}/`}>Open the tool<span class="visually-hidden">: {tool.name}</span></a>{act && <a class="btn" href={`/tools/${tool.slug}/activity/`}>Worksheet<span class="visually-hidden">: {act.title}</span></a>}</p>
-              </article>
+              <li>
+                <a class="thumb" href={`/tools/${tool.slug}/`} tabindex="-1" aria-hidden="true" style={`background:${book.cloth}`}><Fragment set:html={coverArt(tool.slug)} /></a>
+                <div>
+                  <h3><a href={`/tools/${tool.slug}/`}>{tool.name}</a></h3>
+                  <p class="kind">{tool.kind}</p>
+                  <p>{tool.blurb}</p>
+                  {act && <p class="muted">{act.grade}, a {act.minutes}-minute classroom activity, Common Core {act.standards.join(', ')}</p>}
+                  <p class="page-actions"><a class="btn primary" href={`/tools/${tool.slug}/`}>Open the tool<span class="visually-hidden">: {tool.name}</span></a>{act && <a class="btn" href={`/tools/${tool.slug}/activity/`}>Worksheet<span class="visually-hidden">: {act.title}</span></a>}</p>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
     ))}
 
@@ -53,8 +59,24 @@ const itemList = {
 </Layout>
 
 <style>
-  .tool-cards h2 { margin: 0 0 2px; font-size: 1.5rem; }
-  .tool-cards h2 a { color: inherit; text-decoration: none; }
-  .tool-cards h2 a:hover { text-decoration: underline; }
-  .tool-meta { font-size: .94rem; }
+  /* Each group stands under a band in its color code, like the shelves on the home page. */
+  .group { padding: 0 0 30px; border-top: 10px solid var(--book); }
+  .group[data-code='fluency'] { border-top: 3px solid var(--ink); box-shadow: inset 0 4px 0 #fff, inset 0 7px 0 var(--ink); }
+  .group-head { padding: 20px 0 6px; }
+  .group-head h2 { margin: 0 0 4px; }
+  .group-head p { margin: 0; max-width: 42em; }
+  .shelfmarks { display: grid; gap: 34px 48px; list-style: none; margin: 18px 0 0; padding: 0; }
+  .shelfmarks li { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 22px; align-items: start; margin: 0; }
+  .thumb { display: block; }
+  .thumb :global(svg) { display: block; width: 100%; height: auto; }
+  .thumb:hover { box-shadow: 0 0 0 4px var(--yellow); }
+  .shelfmarks h3 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+  .shelfmarks h3 a { display: inline-block; padding: 0 0 4px; color: var(--ink); text-decoration-color: transparent; }
+  .shelfmarks h3 a:hover { text-decoration-color: currentColor; }
+  .shelfmarks p { margin: 0 0 6px; }
+  .shelfmarks .kind { font-weight: 700; color: var(--book-text); }
+  .shelfmarks .muted { font-size: 1rem; }
+  .shelfmarks .page-actions { margin: 12px 0 0; }
+  @media (min-width: 1000px) { .shelfmarks { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .shelfmarks li { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; } .shelfmarks .page-actions .btn { flex: 1; min-height: 44px; padding: 6px 8px; } }
 </style>

@@ -33,13 +33,13 @@ const resource = {
     <div class="breadcrumb no-print"><a href={`/tools/${act.tool}/`}>{act.toolName}</a> / Worksheet</div>
     <header class="worksheet-head">
       <div>
-        <span class="eyebrow">Student worksheet · {act.grade} · about {act.minutes} minutes</span>
+        <p class="worksheet-kind">Student worksheet, {act.grade[0].toLowerCase() + act.grade.slice(1)}, about {act.minutes} minutes</p>
         <h1>{act.title}</h1>
       </div>
       <div class="name-lines" aria-hidden="true"><span>Name</span><span>Class</span><span>Date</span></div>
     </header>
     <p class="worksheet-goal"><strong>Goal:</strong> {act.goal}</p>
-    <p class="worksheet-meta">Open the tool at <strong>{host}/tools/{act.tool}/</strong> · Connects to Common Core {act.standards.join(', ')}</p>
+    <p class="worksheet-meta">Open the tool at <strong>{host}/tools/{act.tool}/</strong>. Connects to Common Core {act.standards.join(', ')}.</p>
     <div class="page-actions no-print">
       <button class="btn primary" type="button" data-print>Print worksheet</button>
       <a class="btn" href={`/tools/${act.tool}/`}>Open the {act.toolName}</a>
@@ -48,7 +48,7 @@ const resource = {
     <h2>What to do</h2>
     <ol class="steps">{act.steps.map(step => <li>{step}</li>)}</ol>
     <ActivitySections act={act} />
-    <p class="worksheet-foot">Free from {site.name} · {host}<span class="no-print"> · {act.standards.map(code => `${code}: ${standards[code]}`).join(' ')}</span></p>
+    <p class="worksheet-foot">Free from {site.name}, {host}<span class="no-print">. {act.standards.map(code => `${code}: ${standards[code]}`).join(' ')}</span></p>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(resource)} />
 </Layout>

@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import FictionNonfictionGame from '../../../components/fiction-or-nonfiction/FictionNonfictionGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -60,18 +61,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Fiction or Nonfiction" crumbs={[['Fiction or Nonfiction Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
-  <div class="wrap fn-page">
-    <div class="page-intro">
-      <span class="eyebrow">Sorting game · Genres</span>
-      <h1><span class="h1-line">Fiction or</span> <span class="h1-line"><span class="hl">Nonfiction</span> Game</span></h1>
-      <p class="lede">Read a passage or a book description and decide which side of the library it belongs on. This free game has three levels for grades 2–8, explains every answer and shows you the clues that give each kind of writing away.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/fiction-or-nonfiction/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
+  <ToolHead slug="fiction-or-nonfiction" url={url} />
+  <div class="wrap">
     <FictionNonfictionGame />
+
+    <ToolAbout slug="fiction-or-nonfiction">Read a passage or a book description and decide which side of the library it belongs on. This free game has three levels for grades 2–8, explains every answer and shows you the clues that give each kind of writing away.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/fiction-or-nonfiction/activity/', name: 'Fiction or Nonfiction Worksheet', text: 'One printable page: sort ten items, name the clue and write a sentence of each kind.' },
@@ -164,7 +158,7 @@ const app = {
         <h2>Genre guide: {GENRES.length} kinds of writing</h2>
         <p>A genre is a kind of writing with its own features. Level 3 of the game asks you to name the genre. Fiction genres: {andList(genreNames('fiction'))}. Nonfiction genres: {andList(genreNames('nonfiction'))}. Poetry can be either. Each example below is a question from the game.</p>
       </div>
-      <div class="table-wrap fn-genres">
+      <div class="table-wrap stack fn-genres">
         <table>
           <thead><tr><th scope="col">Genre</th><th scope="col">What it is and what to look for</th><th scope="col">Example from the game</th></tr></thead>
           <tbody>
@@ -174,7 +168,7 @@ const app = {
                 <tr>
                   <th scope="row">{g.name}<br />{g.kind === 'either' ? <span class="muted">Either</span> : <Fragment set:html={tagHtml(g.kind)} />}</th>
                   <td>{g.about} <strong>Look for:</strong> {g.look}</td>
-                  <td class:list={{ 'is-poem': example.text.includes('\n') }}>{example.text}</td>
+                  <td data-th="Example" class:list={{ 'is-poem': example.text.includes('\n') }}>{example.text}</td>
                 </tr>
               );
             })}

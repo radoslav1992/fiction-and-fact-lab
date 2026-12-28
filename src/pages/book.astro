@@ -8,7 +8,6 @@ import '../styles/listen.css';
     <article class="book">
       <div class="book__art" id="book-art"></div>
       <div class="book__info">
-        <span class="eyebrow">Audiobook · LibriVox</span>
         <h1 class="book__title" id="book-title">Audiobook player</h1>
         <p class="listen-loading" id="book-status" role="status">Opening the book…</p>
         <noscript><p class="note">The player needs JavaScript to load the book from the Internet Archive.</p></noscript>
@@ -36,7 +35,7 @@ import '../styles/listen.css';
   <template id="book-player-template">
     <section class="player" data-player aria-label="Audio player">
       <div class="player__now">
-        <span class="player__chapter" data-now-chapter>—</span>
+        <span class="player__chapter" data-now-chapter>Chapter 1</span>
         <span class="player__book" data-now-book></span>
       </div>
       <div class="player__seek">
@@ -67,7 +66,7 @@ import '../styles/listen.css';
         <div class="author-bio__text">
           <p class="author-bio__name" data-bio-name></p>
           <p class="author-bio__extract" data-bio-extract></p>
-          <a class="tap" data-bio-link target="_blank" rel="noopener">Read more on Wikipedia ↗</a>
+          <a class="tap" data-bio-link target="_blank" rel="noopener">Read more on Wikipedia</a>
         </div>
       </div>
     </section>
@@ -90,11 +89,11 @@ import '../styles/listen.css';
   const fail = (html: string) => { status.className = 'listen-error'; status.innerHTML = html; };
 
   if (!id) {
-    fail('No book selected. <a href="/listen/">Return to the audiobooks →</a>');
+    fail('No book selected. <a href="/listen/">Return to the audiobooks</a>');
   } else {
     boot(id).catch((err) => {
       console.error(err);
-      fail('This book could not be opened. It may have been moved. <a href="/listen/">Back to the audiobooks →</a>');
+      fail('This book could not be opened. It may have been moved. <a href="/listen/">Back to the audiobooks</a>');
     });
   }
 
@@ -147,13 +146,13 @@ import '../styles/listen.css';
       }
     });
 
-    const links = [`<a class="tap" href="${esc(book.detail)}" target="_blank" rel="noopener">Archive page ↗</a>`];
+    const links = [`<a class="tap" href="${esc(book.detail)}" target="_blank" rel="noopener">Archive page</a>`];
     if (book.textSource)
-      links.push(`<a class="tap" href="${esc(book.textSource)}" target="_blank" rel="noopener">Read the text ↗</a>`);
+      links.push(`<a class="tap" href="${esc(book.textSource)}" target="_blank" rel="noopener">Read the text</a>`);
     $('[data-links]').innerHTML = links.join('');
 
     $('[data-now-book]').textContent = book.title;
-    $('[data-chapter-count]').textContent = `· ${book.chapters.length}`;
+    $('[data-chapter-count]').textContent = `(${book.chapters.length})`;
 
     // ---- favorites ----
     const favBtn = $('[data-fav]');
@@ -217,7 +216,7 @@ import '../styles/listen.css';
 
     const nameParts = [bio.title];
     if (bio.description) nameParts.push(bio.description);
-    section.querySelector('[data-bio-name]')!.textContent = nameParts.join(' · ');
+    section.querySelector('[data-bio-name]')!.textContent = nameParts.join(', ');
     section.querySelector('[data-bio-extract]')!.textContent = bio.extract;
     (section.querySelector('[data-bio-link]') as HTMLAnchorElement).href = bio.url;
 

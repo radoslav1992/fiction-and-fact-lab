@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import ContinueShelf from '../../components/listen/ContinueShelf.astro';
+import { crowdedShelfSvg } from '../../lib/crowded-shelf.mjs';
 import '../../styles/listen.css';
 
 const title = 'Listen: Free Classic Audiobooks Read Aloud Online';
@@ -22,27 +23,26 @@ const faq: [string, string][] = [
 ---
 <Layout title={title} description={description} section="Listen" crumbs={[['Listen']]}>
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Listen · Audiobooks</span>
-      <h1>Classic books, <span class="hl">read aloud</span></h1>
+    <div class="page-intro listen-head">
+      <h1>Classic books, read aloud</h1>
       <p class="lede">Listen to thousands of free audiobooks in your browser. They are classic stories, poems and non-fiction books in the public domain, read aloud by volunteers from LibriVox.</p>
+      <section class="listen-search" aria-label="Find an audiobook">
+        <form class="listen-form" id="search-form" role="search">
+          <label class="visually-hidden" for="search-input">Search audiobooks by title, author or subject</label>
+          <input id="search-input" type="search" name="q" placeholder="Search by title, author or subject" autocomplete="off" />
+          <button class="btn primary" type="submit">Search</button>
+        </form>
+        <div class="listen-chips" id="chips" role="group" aria-label="Browse by subject">
+          {chips.map(([label, query]) => <button type="button" class="listen-chip" data-q={query}>{label}</button>)}
+        </div>
+      </section>
+      <Fragment set:html={crowdedShelfSvg()} />
     </div>
 
-    <section class="listen-search" aria-label="Find an audiobook">
-      <form class="listen-form" id="search-form" role="search">
-        <label class="visually-hidden" for="search-input">Search audiobooks by title, author or subject</label>
-        <input id="search-input" type="search" name="q" placeholder="Search by title, author or subject" autocomplete="off" />
-        <button class="btn primary" type="submit">Search</button>
-      </form>
-      <div class="listen-chips" id="chips" role="group" aria-label="Browse by subject">
-        {chips.map(([label, query]) => <button type="button" class="listen-chip" data-q={query}>{label}</button>)}
-      </div>
-    </section>
-
-    <ContinueShelf limit={6}><a class="tap" href="/favorites/">Your saved books →</a></ContinueShelf>
+    <ContinueShelf limit={6}><a class="tap" href="/favorites/">Your saved books</a></ContinueShelf>
 
     <!-- Main browsable shelf -->
-    <section class="section listen-shelf" aria-labelledby="shelf-title">
+    <section class="section full listen-shelf" aria-labelledby="shelf-title">
       <div class="listen-shelf__head">
         <h2 id="shelf-title">Most loved</h2>
         <label class="listen-sort">Sort by

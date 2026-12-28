@@ -1,14 +1,15 @@
 ---
 // The Prefix and Suffix Word Builder. Build mode at level 1 is rendered here with one word already made, so
 // the page is useful before any JavaScript runs; builder.ts then runs both modes in the browser.
+import '../../styles/game.css';
 import './builder.css';
 import { LEVELS, ROUND_LENGTH, tilesFor, buildableFor, middlesFor } from '../../lib/word-builder.mjs';
-import { tilesHtml, resultHtml } from '../../lib/word-builder-view.mjs';
+import { textHtml, tilesHtml, resultHtml } from '../../lib/word-builder-view.mjs';
 
 const start = { level: 1, before: 'un-', middle: 'happy', after: null };
 const tiles = tilesFor(start.level, start.middle);
 ---
-<section class="wb" data-word-builder aria-label="Prefix and Suffix Word Builder">
+<section class="g wb" data-word-builder aria-label="Prefix and Suffix Word Builder">
   <div class="wb-top">
     <div class="wb-switch" role="group" aria-label="Level">
       {LEVELS.map(level => (
@@ -23,7 +24,7 @@ const tiles = tilesFor(start.level, start.middle);
       <button type="button" class="wb-mode" data-mode="challenge" aria-pressed="false">Challenge</button>
     </div>
   </div>
-  <p class="wb-about" data-level-about>{LEVELS[0].about} <span class="wb-count">{buildableFor(1).length} words to build.</span></p>
+  <p class="wb-about" data-level-about><Fragment set:html={textHtml(LEVELS[0].about)} /> <span class="wb-count">{buildableFor(1).length} words to build.</span></p>
 
   <div class="wb-build" data-panel="build">
     <div class="wb-board">
@@ -55,45 +56,45 @@ const tiles = tilesFor(start.level, start.middle);
       <p class="page-actions"><button type="button" class="btn primary" data-start>Start the round</button> <span class="wb-best" data-best></span></p>
     </div>
 
-    <div class="wb-play" data-screen="play" hidden>
-      <div class="wb-bar">
+    <div class="g-play" data-screen="play" hidden>
+      <div class="g-bar">
         <strong data-level-name></strong>
         <span>Question <b data-number>1</b> of {ROUND_LENGTH}</span>
         <span>Score <b data-score>0</b></span>
-        <button type="button" class="wb-quit" data-quit>Stop the round</button>
+        <button type="button" class="g-quit" data-quit>Stop the round</button>
       </div>
-      <ol class="wb-dots" data-dots aria-hidden="true">{Array.from({ length: ROUND_LENGTH }, () => <li />)}</ol>
-      <div class="wb-card" data-card tabindex="-1">
+      <ol class="g-dots" data-dots aria-hidden="true">{Array.from({ length: ROUND_LENGTH }, () => <li />)}</ol>
+      <div class="g-card" data-card tabindex="-1">
         <p class="wb-prompt" data-prompt></p>
         <p class="wb-shown" data-shown hidden></p>
         <div class="wb-cutter" data-cutter hidden></div>
         <p class="wb-hint" data-hint></p>
       </div>
-      <div class="wb-options" data-options role="group" aria-label="Choose an answer"></div>
+      <div class="g-picks" data-options role="group" aria-label="Choose an answer"></div>
       <div class="wb-check" data-check-row hidden>
         <button type="button" class="btn primary" data-check>Check</button>
         <button type="button" class="btn" data-clear>Clear the cuts</button>
       </div>
-      <div class="wb-feedback" data-feedback hidden>
-        <p class="wb-verdict" data-verdict></p>
+      <div class="g-feedback" data-feedback hidden>
+        <p class="g-verdict" data-verdict></p>
         <p class="wb-line" data-split></p>
-        <p class="wb-why" data-why></p>
+        <p class="g-why" data-why></p>
         <button type="button" class="btn primary" data-next>Next question</button>
       </div>
       <p class="visually-hidden" role="status" data-live></p>
     </div>
 
-    <div class="wb-results" data-screen="results" hidden>
+    <div class="g-results" data-screen="results" hidden>
       <h2 data-results-title tabindex="-1">Your results</h2>
-      <p class="wb-final"><strong class="wb-final-score"><span data-final>0</span> out of {ROUND_LENGTH}</strong></p>
-      <p class="wb-message" data-message></p>
+      <p class="g-final"><strong class="g-final-score"><span data-final>0</span> out of {ROUND_LENGTH}</strong></p>
+      <p class="g-message" data-message></p>
       <div data-missed></div>
       <div class="page-actions">
         <button type="button" class="btn primary" data-again>Play a new round</button>
         <button type="button" class="btn" data-same>Play this round again</button>
         <button type="button" class="btn" data-mode="build">Back to building</button>
       </div>
-      <p class="wb-share">For teachers: this was round <b data-round-number></b>. Everyone who opens this link gets the same {ROUND_LENGTH} questions in the same order: <a data-round-link href="/tools/word-builder/"></a></p>
+      <p class="g-share">For teachers: this was round <b data-round-number></b>. Everyone who opens this link gets the same {ROUND_LENGTH} questions in the same order: <a data-round-link href="/tools/word-builder/"></a></p>
     </div>
   </div>
 </section>

@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import FableList from '../../../components/fables/FableList.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -58,21 +59,14 @@ const itemList = {
 <Layout title={title} description={description} section="Fables" crumbs={[['Fables Read-Along']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <ToolHead slug="fables" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Read-along stories · Fables and morals</span>
-      <h1><span class="h1-line">Fables</span> <span class="h1-line"><span class="hl">Read-Along</span></span></h1>
-      <p class="lede">Ten short fables credited to Aesop, retold in plain words for grades 2–5. Your browser reads each fable aloud and highlights the sentence it is reading. Then you answer {QUIZ_LENGTH_WORD} questions about the story and its moral.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/fables/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <section aria-labelledby="choose-a-fable">
-      <h2 id="choose-a-fable">Choose a fable</h2>
+      <h2 id="choose-a-fable" class="fb-choose">Choose a fable</h2>
       <FableList />
     </section>
+
+    <ToolAbout slug="fables">Ten short fables credited to Aesop, retold in plain words for grades 2–5. Your browser reads each fable aloud and highlights the sentence it is reading. Then you answer {QUIZ_LENGTH_WORD} questions about the story and its moral.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/fables/activity/', name: activity.title, text: 'One printable page: the fable, four questions, the moral and a new ending to write.' },

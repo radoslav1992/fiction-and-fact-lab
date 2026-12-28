@@ -45,10 +45,10 @@ if (root) {
     $('[data-number]').textContent = String(index + 1);
     prompt.textContent = promptFor(question);
     sentence.textContent = item.text;
-    card.className = 'fl-card';
+    card.className = 'g-card';
     feedback.hidden = true;
-    picks.className = `fl-picks is-${mode}`;
-    picks.innerHTML = choices.map((choice, i) => `<button type="button" class="fl-pick" data-pick="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(choiceText(question, choice))}</span></button>`).join('');
+    picks.className = `g-picks is-${mode}`;
+    picks.innerHTML = choices.map((choice, i) => `<button type="button" class="g-pick" data-pick="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(choiceText(question, choice))}</span></button>`).join('');
     dots.forEach((dot, i) => { dot.className = i < index ? (results[i] ? 'is-right' : 'is-wrong') : i === index ? 'is-current' : ''; });
     card.focus({ preventScroll: true });
   }
@@ -79,7 +79,7 @@ if (root) {
     chosen.push(choiceText(question, choices[position]));
 
     verdict.innerHTML = `${right ? ICON.right : ICON.wrong}<span>${right ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `fl-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${right ? 'is-right' : 'is-wrong'}`;
     why.textContent = explain(item);
     next.textContent = index === ROUND_LENGTH - 1 ? 'See your results' : 'Next question';
     feedback.hidden = false;
@@ -104,7 +104,7 @@ if (root) {
     $('[data-message]').textContent = resultMessage(score);
     const missed = round.map((question, i) => ({ question, i })).filter(({ i }) => !results[i]);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="fl-missed">${missed.map(({ question, i }) => `<li><p class="fl-sentence">${revealHtml(question.item)}</p><p>You chose “${escapeHtml(chosen[i])}”. ${escapeHtml(explain(question.item))}</p></li>`).join('')}</ol>`
+      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="g-missed">${missed.map(({ question, i }) => `<li><p class="g-text">${revealHtml(question.item)}</p><p>You chose “${escapeHtml(chosen[i])}”. ${escapeHtml(explain(question.item))}</p></li>`).join('')}</ol>`
       : '';
     const link = `${location.origin}${location.pathname}?level=${level}&round=${seed}`;
     $('[data-round-number]').textContent = String(seed);
@@ -125,7 +125,7 @@ if (root) {
     results = [];
     chosen = [];
     const info = LEVELS.find(item => item.id === level)!;
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-score]').textContent = '0';
     $('[data-streak]').textContent = '0';
     // For teachers' links and for testing: which round is on screen.

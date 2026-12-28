@@ -4,7 +4,10 @@ import Faq from '../../components/Faq.astro';
 import ClassroomShare from '../../components/ClassroomShare.astro';
 import { activities, standards } from '../../lib/activities.mjs';
 import { site } from '../../lib/site.mjs';
+import { bookBySlug } from '../../lib/books.mjs';
 
+// The color of a tool's book, for the strip beside its name.
+const clothOf = (slug: string) => { const { cloth } = bookBySlug(slug)!; return cloth === '#ffffff' ? 'repeating-linear-gradient(#1C2150 0 2px, #fff 2px 7px)' : cloth; };
 const toolUrl = (act: { tool: string }) => new URL(`/tools/${act.tool}/`, Astro.site).href;
 const tracking = site.analyticsId
   ? 'The site uses Google Analytics for anonymous, aggregated usage statistics, and asks for consent first where the law requires it.'
@@ -25,7 +28,6 @@ const faq: [string, string][] = [
 <Layout title="For Teachers: Free Reading Worksheets & Answer Keys" description="Free reading tools for grades 2–8 with printable one-page worksheets, teacher answer keys and short lesson plans. No logins, no ads, Chromebook-ready." section="For teachers" crumbs={[['For teachers']]}>
   <div class="wrap">
     <div class="page-intro">
-      <span class="eyebrow">For teachers</span>
       <h1>Fiction & Fact Library for teachers</h1>
       <p class="lede">Free interactive reading tools with a printable student worksheet and an answer key for each. Students need no accounts, there are no ads, and the tools run on school Chromebooks with nothing to install.</p>
       <div class="page-actions">
@@ -34,7 +36,7 @@ const faq: [string, string][] = [
       </div>
     </div>
 
-    <section class="section" aria-labelledby="activities">
+    <section class="section full" aria-labelledby="activities">
       <h2 id="activities">Ready-made classroom activities</h2>
       <p class="prose">Each activity is a one-page worksheet that students complete with the tool open. Times are for a typical class working in pairs.</p>
       <div class="table-wrap">
@@ -43,7 +45,7 @@ const faq: [string, string][] = [
           <tbody>
             {activities.map(act => (
               <tr>
-                <td><a href={`/tools/${act.tool}/`}>{act.toolName}</a></td>
+                <td class="tool-cell" style={`--cloth:${clothOf(act.tool)}`}><a href={`/tools/${act.tool}/`}>{act.toolName}</a></td>
                 <td>{act.title}</td>
                 <td class="nowrap">{act.grade}</td>
                 <td class="nowrap">{act.minutes} min</td>
@@ -69,14 +71,14 @@ const faq: [string, string][] = [
 
     <section class="section" aria-labelledby="lesson-notes">
       <h2 id="lesson-notes">Opening and closing each activity</h2>
-      <div class="grid-3">
+      <div class="grid-3 notes">
         {activities.map(act => (
-          <div class="card">
+          <div class="card" style={`--cloth:${clothOf(act.tool)}`}>
             <h3><a href={`/tools/${act.tool}/`}>{act.toolName}</a></h3>
             <p><strong>Hook:</strong> {act.lesson.hook}</p>
             <p><strong>Debrief:</strong> {act.lesson.debrief}</p>
-            <p class="muted"><strong>Tip:</strong> {act.lesson.tip}</p>
-            <p><a class="tap" href={`/teachers/answers/${act.tool}/`}>Answer key<span class="visually-hidden">: {act.title}</span> →</a></p>
+            <p><strong>Tip:</strong> {act.lesson.tip}</p>
+            <p><a class="tap" href={`/teachers/answers/${act.tool}/`}>Answer key<span class="visually-hidden">: {act.title}</span></a></p>
           </div>
         ))}
       </div>
@@ -88,7 +90,7 @@ const faq: [string, string][] = [
       <p>The standards are paraphrased from the Common Core State Standards for English Language Arts. Each activity is a supplement to your curriculum, not a complete unit.</p>
     </section>
 
-    <section class="section">
+    <section class="section full">
       <div class="grid-3">
         <div class="card">
           <h3>Chromebooks, no logins</h3>
@@ -105,6 +107,16 @@ const faq: [string, string][] = [
       </div>
     </section>
 
-    <Faq items={faq} title="Questions teachers ask" eyebrow="Teacher FAQ" />
+    <Faq items={faq} title="Questions teachers ask" />
   </div>
 </Layout>
+
+<style>
+  .tool-cell { position: relative; padding-left: 26px; font-weight: 700; }
+  .tool-cell::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 14px; background: var(--cloth); }
+  .notes { gap: 34px 40px; }
+  .notes .card { border-top: 0; padding-top: 0; }
+  .notes .card::before { content: ''; display: block; height: 14px; margin-bottom: 12px; background: var(--cloth); }
+  .notes h3 a { color: var(--ink); }
+  .notes p { margin-bottom: 8px; }
+</style>

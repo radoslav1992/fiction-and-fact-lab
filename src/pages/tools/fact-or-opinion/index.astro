@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import FactOpinionGame from '../../../components/factopinion/FactOpinionGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -51,18 +52,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Fact or Opinion" crumbs={[['Fact or Opinion Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="fact-or-opinion" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Sorting game · Critical reading</span>
-      <h1><span class="h1-line">Fact or <span class="hl">Opinion</span></span> <span class="h1-line">Game</span></h1>
-      <p class="lede">Read a statement and decide whether it is a fact or an opinion. This free game has three levels for grades 2–8, explains every answer and shows you the clue words that give opinions away.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/fact-or-opinion/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <FactOpinionGame />
+
+    <ToolAbout slug="fact-or-opinion">Read a statement and decide whether it is a fact or an opinion. This free game has three levels for grades 2–8, explains every answer and shows you the clue words that give opinions away.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/fact-or-opinion/activity/', name: 'Fact or Opinion Worksheet', text: 'One printable page: sort ten statements and find four hidden opinions.' },
@@ -136,7 +130,7 @@ const app = {
         <h2>Fact and opinion examples</h2>
         <p>These examples come from the game. It has {STATEMENTS.length} statements in all: {counts.facts} facts, {counts.opinions} opinions and {counts.mixed} sentences that mix the two.</p>
       </div>
-      <div class="table-wrap fo-examples">
+      <div class="table-wrap stack fo-examples">
         <table>
           <thead><tr><th scope="col">Statement</th><th scope="col">Fact or opinion?</th><th scope="col">How you can tell</th></tr></thead>
           <tbody>

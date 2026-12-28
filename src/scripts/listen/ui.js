@@ -19,17 +19,16 @@ const FALLBACK_COVER =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
-       <rect width="100%" height="100%" fill="#f1e9d3"/>
-       <rect x="70" y="60" width="160" height="180" rx="10" fill="#fffdf6" stroke="#1d2158" stroke-width="8"/>
-       <path d="M70 100h160" stroke="#1d2158" stroke-width="8"/>
-       <rect x="96" y="124" width="92" height="26" rx="6" fill="#ffe14f"/>
-       <path d="M100 137h100M100 172h76M100 204h90" stroke="#1d2158" stroke-width="9" stroke-linecap="round"/>
+       <rect width="300" height="300" fill="#1F55A5"/>
+       <path d="M150 104C122 84 90 80 56 84V208C90 204 122 208 150 228C178 208 210 204 244 208V84C210 80 178 84 150 104Z" fill="#fff"/>
+       <path d="M150 104V228" stroke="#1C2150" stroke-width="8"/>
+       <path d="M196 86V146L212 132L228 146V85C218 84 207 84 196 86Z" fill="#FFCB2E"/>
      </svg>`
   );
 
 /** Build the markup for a single book card (anchor → book page). */
 export function bookCardHTML(book) {
-  const subtitle = book.runtime ? `· ${esc(book.runtime)}` : '';
+  const meta = [book.year, book.runtime].filter(Boolean).map(esc).join(', ');
   return `
     <a class="book-card" href="${bookUrl(book.id)}"
        aria-label="${esc(book.title)} by ${esc(book.author)}">
@@ -41,7 +40,7 @@ export function bookCardHTML(book) {
       <span class="book-card__body">
         <span class="book-card__title">${esc(book.title)}</span>
         <span class="book-card__author">${esc(book.author)}</span>
-        <span class="book-card__meta">${book.year ? esc(book.year) : ''} ${subtitle}</span>
+        <span class="book-card__meta">${meta}</span>
       </span>
     </a>`;
 }
@@ -75,7 +74,7 @@ export function progressCardHTML(p) {
         <span class="book-card__author">${esc(p.author)}</span>
         <span class="book-card__meta">Ch. ${(p.chapterIndex ?? 0) + 1}${
           p.chapterCount ? ' of ' + p.chapterCount : ''
-        } · ${formatTime(p.position)}</span>
+        }, ${formatTime(p.position)}</span>
         <span class="book-progress"><span class="book-progress__bar" style="width:${pct}%"></span></span>
       </span>
     </a>`;

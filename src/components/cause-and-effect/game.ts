@@ -45,15 +45,15 @@ if (root) {
     match: 'Match each cause to its effect. Choose a cause, then tap the effect it leads to.',
   };
   const clean = (text: string) => text.replace(/^[\s,]+|[\s,.]+$/g, '');
-  const numbered = (text: string, i: number, attribute: string) => `<button type="button" class="ce-pick" ${attribute}="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(text)}</span></button>`;
+  const numbered = (text: string, i: number, attribute: string) => `<button type="button" class="g-pick" ${attribute}="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(text)}</span></button>`;
 
   /** The matching board: causes on one side, effects (in a mixed order) on the other. */
   function drawMatch(question: Question) {
     const { items, order } = question;
-    picks.className = 'ce-picks ce-match';
+    picks.className = 'g-picks ce-match';
     picks.innerHTML = `
-      <div class="ce-match-col" role="group" aria-label="Causes"><p class="ce-match-head">Causes</p>${items.map((item, i) => `<button type="button" class="ce-pick ce-match-cause" data-cause="${i}" aria-pressed="false"><span>${escapeHtml(sentenceCase(item.cause))}</span><b class="ce-match-badge" aria-hidden="true"></b></button>`).join('')}</div>
-      <div class="ce-match-col" role="group" aria-label="Effects"><p class="ce-match-head">Effects</p>${order.map((itemIndex, slot) => `<button type="button" class="ce-pick ce-match-effect" data-slot="${slot}"><span>${escapeHtml(sentenceCase(items[itemIndex].effect))}</span><b class="ce-match-badge" aria-hidden="true"></b></button>`).join('')}</div>`;
+      <div class="ce-match-col" role="group" aria-label="Causes"><p class="ce-match-head">Causes</p>${items.map((item, i) => `<button type="button" class="g-pick ce-match-cause" data-cause="${i}" aria-pressed="false"><span>${escapeHtml(sentenceCase(item.cause))}</span><b class="ce-match-badge" aria-hidden="true"></b></button>`).join('')}</div>
+      <div class="ce-match-col" role="group" aria-label="Effects"><p class="ce-match-head">Effects</p>${order.map((itemIndex, slot) => `<button type="button" class="g-pick ce-match-effect" data-slot="${slot}"><span>${escapeHtml(sentenceCase(items[itemIndex].effect))}</span><b class="ce-match-badge" aria-hidden="true"></b></button>`).join('')}</div>`;
     matched = items.map(() => undefined);
     select(0);
   }
@@ -94,7 +94,7 @@ if (root) {
     const { mode } = question;
     answered = false;
     $('[data-number]').textContent = String(index + 1);
-    card.className = 'ce-card';
+    card.className = 'g-card';
     feedback.hidden = true;
     picks.hidden = false;
     statement.hidden = mode === 'match';
@@ -110,15 +110,15 @@ if (root) {
       statement.textContent = item.text;
       if (mode === 'cause' || mode === 'effect') {
         prompt.textContent = PROMPTS[mode];
-        picks.className = 'ce-picks ce-parts';
+        picks.className = 'g-picks g-parts';
         picks.innerHTML = parts(item).map((part, i) => numbered(clean(part.text), i, 'data-pick')).join('');
       } else if (mode === 'signal') {
         prompt.textContent = PROMPTS.signal;
-        picks.className = 'ce-picks ce-words';
-        picks.innerHTML = words(item).map((word, i) => `<button type="button" class="ce-pick" data-pick="${i}">${escapeHtml(word.text)}</button>`).join('');
+        picks.className = 'g-picks g-words';
+        picks.innerHTML = words(item).map((word, i) => `<button type="button" class="g-pick" data-pick="${i}">${escapeHtml(word.text)}</button>`).join('');
       } else {
         prompt.textContent = question.prompt;
-        picks.className = 'ce-picks ce-options';
+        picks.className = 'g-picks g-options';
         picks.innerHTML = question.options.map((option, i) => numbered(option, i, 'data-pick')).join('');
       }
     }
@@ -169,7 +169,7 @@ if (root) {
       diagram.innerHTML = '';
     }
     verdict.innerHTML = `${right ? ICON.right : ICON.wrong}<span>${right ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `ce-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${right ? 'is-right' : 'is-wrong'}`;
     why.textContent = text;
     next.textContent = index === ROUND_LENGTH - 1 ? 'See your results' : 'Next question';
     feedback.hidden = false;
@@ -185,7 +185,7 @@ if (root) {
   function missedHtml(question: Question, picked: string) {
     if (question.mode === 'match') return `<li><p>Match each cause to its effect. You paired ${escapeHtml(picked)}.</p>${pairsHtml(question.items)}</li>`;
     if (level === 3) return `<li><p>${escapeHtml(question.item.text)}</p><p><strong>${escapeHtml(question.prompt)}</strong> You chose ${escapeHtml(picked)}. ${escapeHtml(answerLine(question))}</p>${chainHtml(question.item)}</li>`;
-    return `<li><p class="ce-statement">${revealHtml(question.item)}</p><p>You tapped ${escapeHtml(picked)}. ${escapeHtml(explain(question))}</p></li>`;
+    return `<li><p class="g-text">${revealHtml(question.item)}</p><p>You tapped ${escapeHtml(picked)}. ${escapeHtml(explain(question))}</p></li>`;
   }
 
   function finish() {
@@ -201,7 +201,7 @@ if (root) {
     $('[data-message]').textContent = resultMessage(score);
     const missed = round.map((question, i) => ({ question, i })).filter(({ i }) => !results[i]);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="ce-missed">${missed.map(({ question, i }) => missedHtml(question, chosen[i])).join('')}</ol>`
+      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="g-missed">${missed.map(({ question, i }) => missedHtml(question, chosen[i])).join('')}</ol>`
       : '';
     const link = `${location.origin}${location.pathname}?level=${level}&round=${seed}`;
     $('[data-round-number]').textContent = String(seed);
@@ -222,7 +222,7 @@ if (root) {
     results = [];
     chosen = [];
     const info = LEVELS.find(item => item.id === level)!;
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-score]').textContent = '0';
     $('[data-streak]').textContent = '0';
     // For teachers' links and for testing: which round is on screen.

@@ -7,7 +7,7 @@ import { questions, LETTERS, QUIZ_LENGTH, STORY_QUESTIONS_WORD } from '../../lib
 const { fable } = Astro.props;
 const list = questions(fable);
 ---
-<section class="fb-quiz" data-quiz data-fable={fable.slug} aria-labelledby="fb-quiz-title">
+<section class="section fb-quiz" data-quiz data-fable={fable.slug} aria-labelledby="fb-quiz-title">
   <h2 id="fb-quiz-title">Questions about the fable</h2>
   <p class="fb-quiz-intro fb-screen-only">Choose one answer for each question. You will see at once whether it is right, and why. The first {STORY_QUESTIONS_WORD} questions are about the story and the last one is about its moral.</p>
   <p class="fb-quiz-intro fb-print-only">Circle the letter of the best answer.</p>
@@ -24,7 +24,7 @@ const list = questions(fable);
       </li>
     ))}
   </ol>
-  <p class="fb-score fb-screen-only">Answered <b data-answered>0</b> of {QUIZ_LENGTH} · Right so far <b data-right>0</b></p>
+  <p class="fb-score fb-screen-only"><span>Answered <b data-answered>0</b> of {QUIZ_LENGTH}</span><span>Right so far <b data-right>0</b></span></p>
   <div class="fb-result" data-result hidden>
     <p class="fb-final"><strong class="fb-final-score"><span data-final>0</span> out of {QUIZ_LENGTH}</strong> <span data-best></span></p>
     <p class="fb-message" data-message></p>

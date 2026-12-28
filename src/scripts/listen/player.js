@@ -110,7 +110,7 @@ export function setupPlayer(book, root) {
   audio.addEventListener('error', () => {
     if (!audio.src) return; // ignore the empty-src error before first load
     console.error('Audio failed to load:', book.chapters[current] && book.chapters[current].url);
-    nowChapter.textContent = book.chapters[current].title + '  ·  unavailable — try another chapter';
+    nowChapter.textContent = book.chapters[current].title + ' (not available, try another chapter)';
   });
 
   // transport

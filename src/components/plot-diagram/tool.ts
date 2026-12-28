@@ -7,7 +7,7 @@ import {
   STAGES, EXTRAS, TALES, emptyDiagram, cleanDiagram, isEmptyDiagram, filledStages, encodeDiagram, decodeDiagram,
   taleBySlug, stageById, buildRound, scoreRound, feedback, resultMessage, examplePath, practicePath,
 } from '../../lib/plot-diagram.mjs';
-import { diagramHtml, escapeHtml, stageIconSvg, ICON } from '../../lib/plot-diagram-view.mjs';
+import { diagramHtml, miniMountainSvg, escapeHtml, stageIconSvg, ICON } from '../../lib/plot-diagram-view.mjs';
 import { track } from '../../lib/analytics';
 
 type Diagram = ReturnType<typeof emptyDiagram>;
@@ -30,7 +30,7 @@ if (root) {
   /* ------------------------------------------------------ build your own */
 
   const fields = [...root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-field]')];
-  const figure = $('[data-figure]');
+  const figure = $('[data-figure]'), peek = $('[data-peek]');
   const status = $('[data-build-status]');
   const linkBox = $('[data-link-box]'), linkField = $<HTMLInputElement>('[data-link-field]');
   const sharedNote = $('[data-shared]'), restore = $<HTMLButtonElement>('[data-restore]');
@@ -59,7 +59,10 @@ if (root) {
     // Open the optional boxes if any of them has text.
     if (EXTRAS.some(extra => from[extra.id])) root!.querySelector<HTMLDetailsElement>('.pd-more')!.open = true;
   }
-  const draw = () => { figure.innerHTML = diagramHtml(diagram, { prompts: true }); };
+  const draw = () => {
+    figure.innerHTML = diagramHtml(diagram, { prompts: true });
+    peek.innerHTML = miniMountainSvg(STAGES.filter(stage => (diagram as Record<string, any>).stages[stage.id]).map(stage => stage.id));
+  };
   function save() {
     try {
       if (isEmptyDiagram(diagram) && !backup) localStorage.removeItem(DRAFT_KEY);

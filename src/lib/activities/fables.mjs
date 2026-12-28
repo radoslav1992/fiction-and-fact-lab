@@ -44,7 +44,7 @@ export const activity = {
   },
   sections: [
     { type: 'passage', heading: `Read: ${fable.title}`, text: storyText(fable) },
-    { type: 'text', heading: 'Words to know', lines: [fable.vocabulary.map(item => `${item.word}: ${item.meaning}`).join(' · ')] },
+    { type: 'text', heading: 'Words to know', lines: [fable.vocabulary.map(item => `${item.word}: ${item.meaning}`).join('; ')] },
     {
       type: 'questions',
       heading: 'Part A: About the story',
