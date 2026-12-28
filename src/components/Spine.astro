@@ -1,0 +1,11 @@
+---
+// A book's spine. `stands` puts it upright on a shelf from tablet width up; on a phone it lies flat.
+import '../styles/books.css';
+import { emblem } from '../lib/covers.mjs';
+const { book, grades, class: extra = '' } = Astro.props;
+---
+<span class:list={['sp', `sp-${book.bind}`, book.group, extra]} style={`--tall:${book.tall};--thick:${book.thick};--size:${book.size};--cloth:${book.cloth};--on:${book.on}`}>
+  {book.mark && <Fragment set:html={emblem(book.slug)} />}
+  <span class={`sp-title face-${book.face}`}>{book.lines.map((line: string) => <Fragment><span>{line}</span>{' '}</Fragment>)}</span>
+  <span class="sp-grades"><span class="visually-hidden">Grades </span>{grades}</span>
+</span>

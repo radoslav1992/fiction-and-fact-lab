@@ -1,0 +1,66 @@
+---
+// The head of a tool's page: its own book, lying across the top, with the page's title on the spine and the
+// two things teachers come for beside it. The tool starts right below.
+import '../styles/books.css';
+import ClassroomShare from './ClassroomShare.astro';
+import { emblem } from '../lib/covers.mjs';
+import { bookBySlug } from '../lib/books.mjs';
+import { tools } from '../lib/labs.mjs';
+
+interface Props {
+  /** The tool this page belongs to. */
+  slug: string;
+  /** The page's title; the tool's name if left out. */
+  title?: string;
+  /** The page's clean URL, for the Share to Google Classroom button. */
+  url: string;
+  /** Links above the title: [name, path?][] */
+  crumbs?: [string, string?][];
+  /** What the button for the printable page says; an empty string leaves it out. */
+  sheet?: string;
+}
+const { slug, title, url, crumbs, sheet = 'Printable worksheet' } = Astro.props;
+const book = bookBySlug(slug);
+const tool = tools.find(item => item.slug === slug);
+---
+<header class:list={['band', 'sp', `sp-${book.bind}`, book.group]} style={`--cloth:${book.cloth};--on:${book.on}`}>
+  <div class="band-in">
+    {book.mark && <Fragment set:html={emblem(slug)} />}
+    <div class="band-text">
+      {crumbs && <p class="band-crumbs">{crumbs.map(([name, path], i) => <Fragment>{i > 0 && ' / '}{path ? <a href={path}>{name}</a> : name}</Fragment>)}</p>}
+      <h1>{title ?? tool.name}</h1>
+    </div>
+    <div class="band-actions">
+      <slot />
+      {sheet && <a class="btn" href={`/tools/${slug}/activity/`}>{sheet}</a>}
+      <ClassroomShare url={url} />
+    </div>
+  </div>
+</header>
+<style>
+  .band { display: block; min-height: 84px; }
+  /* Lying across a page, a book keeps its lines and cords at the two ends, clear of the title and the buttons. */
+  .band.sp-rules::before { background: linear-gradient(90deg, transparent 7px, var(--foil) 7px 12px, transparent 12px 15px, var(--foil) 15px 17px, transparent 17px calc(100% - 17px), var(--foil) calc(100% - 17px) calc(100% - 15px), transparent calc(100% - 15px) calc(100% - 12px), var(--foil) calc(100% - 12px) calc(100% - 7px), transparent calc(100% - 7px)); }
+  .band.sp-ribs::before { background: linear-gradient(90deg, transparent 8px, var(--lit) 8px 10px, var(--mid) 10px 15px, var(--low) 15px 18px, transparent 18px calc(100% - 18px), var(--lit) calc(100% - 18px) calc(100% - 16px), var(--mid) calc(100% - 16px) calc(100% - 11px), var(--low) calc(100% - 11px) calc(100% - 8px), transparent calc(100% - 8px)); }
+  .band.sp-halves::before { background: linear-gradient(90deg, transparent calc(100% - 24px), #FFFFFF calc(100% - 24px) calc(100% - 20px), #1F55A5 calc(100% - 20px)); }
+  .band-in { display: flex; align-items: center; gap: 14px 18px; max-width: 1342px; min-height: 84px; margin: 0 auto; padding: 12px 24px; }
+  .band :global(.sp-emblem) { width: 48px; height: 48px; }
+  .band-text { flex: 1; min-width: 0; }
+  .band h1 { margin: 0; font-size: clamp(1.65rem, 3.1vw, 2.6rem); line-height: 1.08; }
+  /* Large and bold, so that white on orange keeps its contrast. */
+  .band-crumbs { margin: 0; font-size: 1.18rem; font-weight: 700; line-height: 1.2; }
+  .band-crumbs a { display: inline-block; padding: 5px 0; color: inherit; }
+  .band-actions { flex: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .band-actions :global(.btn), .band-actions :global(.classroom-share) { border-color: #fff; }
+  .band.fluency .band-actions :global(.btn), .band.fluency .band-actions :global(.classroom-share), .band-actions :global(.btn:hover), .band-actions :global(.classroom-share:hover) { border-color: var(--ink); }
+  .band :focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
+  @media (max-width: 960px) { .band-in { flex-wrap: wrap; } .band-text { flex: 1 1 60%; } }
+  @media (max-width: 760px) {
+    .band.sp-rules::before, .band.sp-ribs::before, .band.sp-halves::before { content: none; }
+    .band-in { padding: 14px 16px; }
+    .band :global(.sp-emblem) { width: 38px; height: 38px; }
+    .band-actions { width: 100%; flex-wrap: nowrap; }
+    .band-actions :global(.btn), .band-actions :global(.classroom-share) { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; font-size: .95rem; }
+  }
+  @media print { .band { background: none !important; color: #000; min-height: 0; } .band::before, .band::after, .band :global(.sp-emblem) { display: none; } .band-in { min-height: 0; padding: 0; } .band h1 { font-size: 17pt; } }
+</style>

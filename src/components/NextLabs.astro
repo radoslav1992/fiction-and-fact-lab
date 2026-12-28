@@ -10,7 +10,7 @@ const id = `next-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
   <h2 id={id}>{heading}</h2>
   <ul>
     {items.map(item => (
-      <li><a href={item.href}><strong>{item.name} <span aria-hidden="true">→</span></strong><span>{item.text}</span></a></li>
+      <li><a href={item.href}><strong>{item.name}</strong><span>{item.text}</span></a></li>
     ))}
   </ul>
 </nav>

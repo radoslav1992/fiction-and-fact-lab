@@ -1,0 +1,108 @@
+/* The parts every game shares: pick a level, answer, see why, get a result. Classes start with "g-"; each
+   game's own CSS holds only what is particular to it. --book is the color of the tool's book. */
+.g { margin-top: 24px; scroll-margin-top: 12px; }
+.g h2 { font-size: 1.6rem; margin: 0 0 14px; }
+.g h2:focus-visible { outline-offset: 6px; }
+.g-results h3 { margin: 26px 0 8px; }
+
+/* Level picker: three volumes of the same book, with the book's color down the spine. */
+.g-levels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.g-level { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 18px 14px 38px; border: 2px solid var(--ink); border-radius: 2px 5px 5px 2px; background: linear-gradient(to right, var(--book) 20px, var(--ink) 20px 22px, transparent 22px) #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.g-level:hover { background-color: var(--book-soft); }
+.g-level-name { font: 800 1.75rem/1.15 var(--font-display); letter-spacing: -.01em; }
+.g-level-grades { font-weight: 700; }
+.g-level-about { margin-top: 6px; line-height: 1.4; }
+.g-level-best { font-weight: 700; }
+.g-level-best:empty { display: none; }
+.g-help { margin: 20px 0 0; max-width: 46em; color: var(--ink-2); }
+/* A worked example on the start screen. */
+.g-sample { margin-top: 22px; padding: 16px 20px 18px; background: var(--book-soft); }
+.g-sample-note { margin: 10px 0 0; max-width: 48em; }
+
+/* The line above a question: where you are, and the way out. */
+.g-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; }
+.g-bar b { font: 800 1.35rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.g-quit { margin-left: auto; min-height: 44px; padding: 0 2px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.g-quit:hover { text-decoration-thickness: .16em; }
+/* One small book per question, standing on a shelf. Filled is right, striped is wrong, yellow is this one. */
+.g-dots { display: flex; gap: 5px; list-style: none; margin: 6px 0 16px; padding: 0; border-bottom: 4px solid var(--ink); }
+.g-dots li { flex: 0 1 26px; height: 26px; margin: 0; border: 2px solid var(--ink); border-bottom: 0; background: #fff; }
+.g-dots li:nth-child(3n + 2) { height: 21px; margin-top: 5px; }
+.g-dots li:nth-child(5n + 4) { height: 23px; margin-top: 3px; }
+.g-dots .is-current { background: var(--yellow); }
+.g-dots .is-right { background: var(--book); }
+.g-dots .is-wrong { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, #fff 2px 6px); }
+
+/* The question. */
+.g-card { padding: 18px 22px 22px; background: var(--book-soft); }
+.g-card:focus-visible { outline-offset: 2px; }
+.g-prompt { margin: 0 0 6px; font-weight: 700; }
+.g-text { margin: 0; font: 600 clamp(1.3rem, 2.5vw, 1.75rem)/1.55 var(--font-display); text-wrap: pretty; }
+/* A passage is set as reading text, with a line length that is easy to follow. */
+.g-text.is-long, .g-text.is-paragraph { max-width: 40em; font: 400 1.18rem/1.65 var(--font-body); }
+.g-text.is-poem { white-space: pre-line; }
+.g-sample .g-text { font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+
+/* Answers. */
+.g-picks { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.g-picks.g-parts { grid-template-columns: 1fr; }
+.g-picks.g-words { display: flex; flex-wrap: wrap; gap: 9px; }
+.g-pick { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font: 700 1.12rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.g-pick kbd { flex: none; }
+.g-pick span { flex: 1; }
+.g-words .g-pick { min-width: 48px; min-height: 50px; justify-content: center; padding: 6px 13px; font-size: 1.2rem; }
+.g-pick:hover:not(:disabled):not(.is-target) { background: var(--book-soft); }
+.g-pick.is-target { border-style: dashed; background: var(--yellow); cursor: default; }
+/* Two big answers, each in the color of what it means. */
+.g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.g-big { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 92px; padding: 10px 14px; border: 0; border-radius: 4px; font: 800 1.7rem/1.1 var(--font-display); cursor: pointer; }
+.g-big.fact, .g-big.nonfiction { background: var(--blue); color: #fff; }
+.g-big.opinion { background: var(--yellow); color: var(--ink); }
+.g-big.fiction { background: var(--orange); color: #fff; }
+.g-big:hover:not(:disabled) { box-shadow: inset 0 0 0 4px var(--ink); }
+.g-two-icon { display: inline-flex; }
+.g-two-icon svg { width: 34px; height: 34px; }
+/* After an answer: the right one gets a tick, the one you pressed a thick outline, and a cross if it was wrong. */
+.g-pick:disabled, .g-big:disabled { cursor: default; opacity: .5; }
+.g .is-answer:disabled, .g .is-chosen:disabled { opacity: 1; }
+.g-pick.is-answer { background: var(--yellow); }
+.g .is-chosen { outline: 3px solid var(--ink); outline-offset: 3px; }
+.g-pick.is-answer::after, .g-big.is-answer::after, .g-pick.is-chosen:not(.is-answer)::after, .g-big.is-chosen:not(.is-answer)::after { content: ''; flex: none; width: 24px; height: 24px; margin-left: auto; background: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+.g-big.is-answer::after, .g-big.is-chosen:not(.is-answer)::after { width: 32px; height: 32px; margin-left: 0; }
+.g .is-answer { --mark: var(--tick); }
+.g .is-chosen:not(.is-answer) { --mark: var(--cross); }
+
+/* Why. */
+.g-feedback { margin-top: 18px; padding: 16px 20px 20px; border: 2px solid var(--ink); }
+.g-verdict { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 800 1.55rem/1.2 var(--font-display); }
+.g-verdict svg { flex: none; width: 34px; height: 34px; border-radius: 50%; }
+.g-verdict.is-right svg { background: var(--yellow); }
+.g-why { margin: 0 0 14px; max-width: 46em; }
+
+/* The result. */
+.g-final { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin: 0 0 8px; }
+.g-final-score { font: 800 clamp(2.4rem, 5vw, 3.4rem)/1.1 var(--font-display); letter-spacing: -.02em; }
+.g-message { max-width: 42em; }
+.g-missed { max-width: 48em; padding-left: 1.4em; }
+.g-missed li { margin-bottom: 18px; }
+.g-missed p { margin: 0 0 4px; }
+.g-missed .g-text { font-size: 1.2rem; }
+.g-share { margin: 6px 0 0; max-width: 52em; font-size: 1rem; color: var(--ink-2); overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .g { margin-top: 18px; }
+  .g h2 { font-size: 1.4rem; margin-bottom: 10px; }
+  .g-levels { gap: 10px; }
+  .g-level { padding: 10px 14px 10px 32px; background: linear-gradient(to right, var(--book) 16px, var(--ink) 16px 18px, transparent 18px) #fff; }
+  .g-level-name { font-size: 1.4rem; }
+  .g-level-about { margin-top: 2px; }
+  .g-card, .g-sample { padding: 14px 16px 16px; }
+  .g-bar { gap: 0 16px; }
+  .g-picks { gap: 9px; margin-top: 12px; }
+  .g-pick { min-height: 50px; }
+  .g-pick kbd, .g-big kbd { display: none; }
+  .g-two { gap: 10px; margin-top: 12px; }
+  .g-big { min-height: 72px; gap: 9px; padding: 8px; font-size: 1.25rem; }
+  .g-two-icon svg { width: 26px; height: 26px; }
+  .g-feedback { padding: 14px 16px 16px; }
+}

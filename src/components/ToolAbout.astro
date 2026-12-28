@@ -1,0 +1,15 @@
+---
+// What a tool is, in words, right below it. The tool itself comes first on the page.
+import { tools } from '../lib/labs.mjs';
+const { slug } = Astro.props;
+const tool = tools.find(item => item.slug === slug);
+---
+<section class="tool-about no-print">
+  <h2>{tool.kind}</h2>
+  <p class="lede"><slot /></p>
+</section>
+<style>
+  .tool-about { margin: 40px 0 0; }
+  .tool-about h2 { margin-bottom: .3em; }
+  .tool-about .lede { margin: 0; }
+</style>

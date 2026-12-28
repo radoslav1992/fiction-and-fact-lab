@@ -1,0 +1,129 @@
+---
+// The home page's shelf: every tool is a book, spine out, in the color of its group. Pointing at a book or
+// tabbing to it slides it up and turns its cover out. The shelf edge names the groups, so it is also the key
+// to the color code. No script: the books are links and the movement is CSS.
+import Spine from './Spine.astro';
+import { toolGroups } from '../lib/labs.mjs';
+import { bookBySlug } from '../lib/books.mjs';
+import { coverArt } from '../lib/covers.mjs';
+
+const bays = toolGroups.map(group => ({ ...group, books: group.tools.map(tool => ({ tool, book: bookBySlug(tool.slug) })) }));
+// Two shelves on a tablet, one long shelf on a laptop, one per group on a phone.
+const rows = [bays.slice(0, 2), bays.slice(2)];
+---
+<div class="shelf">
+  {rows.map((row, r) => (
+    <div class="shelf-row">
+      {row.map(bay => (
+        <div class="bay" role="group" aria-labelledby={`bay-${bay.id}`}>
+          <p class="bay-name" id={`bay-${bay.id}`}><span class={`bay-code ${bay.id}`} aria-hidden="true"></span>{bay.name}</p>
+          <ul class="bay-books">
+            {bay.books.map(({ tool, book }) => (
+              <li>
+                <a class="bk" href={`/tools/${tool.slug}/`}>
+                  <span class="bk-body">
+                    <Spine book={book} grades={tool.grades} class="stands" />
+                    <span class="visually-hidden">{tool.line}</span>
+                    <span class="bk-cover cover" aria-hidden="true" style={`--cloth:${book.cloth}`}>
+                      <Fragment set:html={coverArt(tool.slug)} />
+                      <span class="cover-panel"><span class="cover-title">{tool.name}</span><span class="cover-line">{tool.line}</span></span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {r === rows.length - 1 && (
+        <div class="bay bay-teachers" role="group" aria-labelledby="bay-teachers">
+          <p class="bay-name" id="bay-teachers">Teacher resources</p>
+          <a class="teacher-book" href="/teachers/">
+            <span class="teacher-title">For teachers</span>
+            <span class="teacher-band stories">Printable worksheets</span>
+            <span class="teacher-band understanding">Answer keys</span>
+            <span class="teacher-band words">Lesson notes</span>
+            <span class="teacher-band fluency">Standards</span>
+          </a>
+        </div>
+      )}
+    </div>
+  ))}
+</div>
+<style is:global>
+  /* --u is one shelf unit. Books, type and gaps all scale with it, so a shelf always fits its row. */
+  .shelf { --u: calc((100vw - 48px) / 470); --board: 46px; --wall-dark: #E9AE10; --board-face: #FFDC6B; }
+  .bay { display: flex; flex-direction: column; position: relative; padding: 22px 16px 0; }
+  .bay-books { list-style: none; margin: 0; padding: 0; }
+  .bay-books li { margin: 0; }
+  .bay-name { order: 2; display: flex; align-items: center; gap: 9px; height: var(--board); margin: 0; font: 700 1rem/1.15 var(--font-body); color: var(--ink); }
+  .bay-code { flex: none; width: 12px; height: 24px; border: 1.5px solid var(--ink); background: #fff; }
+  .bay-code.stories { background: #E4551B; } .bay-code.understanding { background: #1F55A5; } .bay-code.words { background: #1C2150; }
+  .bk { display: block; position: relative; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .bk-body { display: block; position: relative; }
+  .shelf .sp { inline-size: calc(var(--tall) * var(--u)); block-size: max(48px, calc(var(--thick) * var(--u))); gap: calc(8 * var(--u)); padding-inline: calc(14 * var(--u)); border-radius: 2px; }
+  .shelf .sp-title { font-size: calc(var(--size) * var(--u)); }
+  .shelf .sp-rules { padding-inline-start: calc(32 * var(--u)); } .shelf .sp-rules .sp-title, .shelf .sp-ribs .sp-title { margin-inline-end: calc(18 * var(--u)); }
+  .shelf .sp-ribs { padding-inline-start: calc(52 * var(--u)); } .shelf .sp-ribs .sp-title { margin-inline-end: calc(36 * var(--u)); }
+  .shelf .sp-emblem { width: calc(50 * var(--u)); height: calc(50 * var(--u)); }
+  .shelf .sp-grades { width: 42px; height: 34px; }
+  .shelf .sp-label .sp-title { padding: 5px 0; margin-inline: 2px 6px; }
+  .bk-cover { display: none; }
+  .bk:focus-visible { outline: none; }
+  .bk:focus-visible .bk-body { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .teacher-book { display: grid; background: #fff; color: var(--ink); text-decoration: none; border-radius: 2px 5px 5px 2px; }
+  .teacher-title { padding: 14px 16px; font: 800 1.5rem/1.1 var(--font-display); }
+  .teacher-band { display: flex; align-items: center; padding: 9px 16px; font: 700 1rem/1.2 var(--font-body); }
+  .teacher-band.stories { background: #F58B57; } .teacher-band.understanding { background: #1F55A5; color: #fff; }
+  .teacher-band.words { background: #1C2150; color: #fff; } .teacher-band.fluency { background: #fff; }
+
+  /* Phones: books lying flat, one stack to a shelf. */
+  @media (max-width: 639px) {
+    .bay { background: linear-gradient(var(--board-face), var(--board-face)) 0 100% / 100% var(--board) no-repeat, linear-gradient(var(--wall-dark), var(--wall-dark)) 0 100% / 100% 0 no-repeat; box-shadow: 0 5px 0 var(--wall-dark); }
+    .bay + .bay, .shelf-row + .shelf-row .bay { margin-top: 5px; }
+    .bay-books li:nth-child(4n + 1) .sp { margin-left: 0; }
+    .bay-books li:nth-child(4n + 2) .sp { margin-left: calc(46 * var(--u)); }
+    .bay-books li:nth-child(4n + 3) .sp { margin-left: calc(16 * var(--u)); }
+    .bay-books li:nth-child(4n) .sp { margin-left: calc(34 * var(--u)); }
+    .bk-body { width: fit-content; }
+    .shelf .sp-title { font-size: calc(var(--size) * .9 * var(--u)); }
+    .shelf .sp-grades { width: 38px; height: 30px; }
+  }
+
+  @media (min-width: 640px) {
+    .shelf { --u: clamp(.84px, .1285vw, 1.12px); }
+    .shelf-row { display: flex; gap: calc(26 * var(--u)); padding: calc(34 * var(--u)) var(--gutter) 0; align-items: flex-end;
+      background: linear-gradient(#FFEDB0, #FFEDB0) 0 calc(100% - var(--board) + 2px) / 100% 2px no-repeat, linear-gradient(var(--board-face), var(--board-face)) 0 100% / 100% var(--board) no-repeat; box-shadow: 0 6px 0 var(--wall-dark); position: relative; }
+    .shelf-row + .shelf-row { margin-top: 6px; }
+    .bay { padding: 0; }
+    .bay-books { display: flex; align-items: flex-end; }
+    .shelf .sp { inline-size: calc(var(--tall) * var(--u)); block-size: calc(var(--thick) * var(--u)); padding-inline: calc(18 * var(--u)) calc(12 * var(--u)); border-radius: 3px 3px 0 0; box-shadow: calc(9 * var(--u)) 0 0 var(--wall-dark); }
+    .shelf .sp-rules { padding-inline-start: calc(34 * var(--u)); } .shelf .sp-ribs { padding-inline-start: calc(50 * var(--u)); }
+    .shelf .sp-emblem { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+    .shelf .sp-grades { width: calc(42 * var(--u)); height: calc(40 * var(--u)); font-size: max(15px, calc(17 * var(--u))); }
+    .shelf .sp-label .sp-title { margin-inline: 4px calc(12 * var(--u)); padding: 0 calc(7 * var(--u)); }
+    .bk-body { transition: transform .22s cubic-bezier(.2, .8, .3, 1); perspective: 1400px; }
+    .bk-cover { display: flex; position: absolute; left: 100%; bottom: 0; height: 100%; width: calc(var(--cw) * var(--u)); min-width: 224px; --cw: 268; transform-origin: 0 50%; transform: rotateY(-90deg); visibility: hidden; pointer-events: none; border-radius: 0 4px 0 0; overflow: hidden; box-shadow: 8px 0 0 rgba(28, 33, 80, .28); transition: transform .28s cubic-bezier(.2, .8, .3, 1), visibility 0s .28s; }
+    .bk:hover, .bk:focus-visible { z-index: 5; }
+    .bk:hover .bk-body, .bk:focus-visible .bk-body { transform: translateY(calc(-20 * var(--u))); }
+    .bk:hover .bk-cover, .bk:focus-visible .bk-cover { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .3, 1), visibility 0s; }
+    /* While a book is out, the space it left stays dark. */
+    .bk::before { content: ''; position: absolute; inset: auto 0 0; height: calc(26 * var(--u)); background: #B98500; opacity: 0; }
+    .bk:hover::before, .bk:focus-visible::before { opacity: 1; }
+    .teacher-book { width: calc(250 * var(--u)); height: calc(384 * var(--u)); grid-template-rows: 1fr repeat(4, auto); box-shadow: calc(9 * var(--u)) 0 0 var(--wall-dark); }
+    .teacher-title { font-size: calc(45 * var(--u)); line-height: 1.02; padding: calc(24 * var(--u)) calc(10 * var(--u)) 0 calc(24 * var(--u)); }
+    /* The groove where the cover meets the spine. */
+    .teacher-book { position: relative; } .teacher-book::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(to right, rgba(0, 0, 0, .14), transparent 4px 9px, rgba(0, 0, 0, .22) 10px, rgba(255, 255, 255, .2) 13px, transparent 15px); }
+    .teacher-band { min-height: calc(52 * var(--u)); padding: 0 calc(24 * var(--u)); font-size: calc(17.5 * var(--u)); }
+    .teacher-book:hover .teacher-title { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+    .bay-teachers { margin-left: auto; }
+  }
+  /* One long shelf. */
+  @media (min-width: 1120px) {
+    .shelf { --u: clamp(.8px, .0732vw, 1.25px); display: flex; }
+    .shelf-row { flex: 1 1 auto; padding-top: calc(30 * var(--u)); }
+    .shelf-row:first-child { flex: 0 0 auto; padding-right: 0; }
+    .shelf-row + .shelf-row { margin-top: 0; padding-left: calc(26 * var(--u)); }
+  }
+</style>
