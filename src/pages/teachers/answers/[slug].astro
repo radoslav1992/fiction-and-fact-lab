@@ -13,7 +13,7 @@ const { act } = Astro.props;
     <div class="breadcrumb no-print"><a href="/teachers/">For teachers</a> / Answer key</div>
     <header class="worksheet-head">
       <div>
-        <span class="eyebrow">Teacher answer key · {act.grade} · about {act.minutes} minutes</span>
+        <p class="worksheet-kind">Teacher answer key, {act.grade[0].toLowerCase() + act.grade.slice(1)}, about {act.minutes} minutes</p>
         <h1>Answer key: {act.title}</h1>
       </div>
     </header>

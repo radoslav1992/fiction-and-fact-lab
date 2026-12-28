@@ -92,11 +92,11 @@ test('book cards link to /book/?id=, the old site’s player address', () => {
   assert.match(html, /href="\/book\/\?id=x_1"/);
   assert.match(html, /Tom &amp; &quot;Jerry&quot; &lt;b&gt;/);
   assert.match(html, /O&#39;Neil/);
-  assert.match(html, /1999 · 1:02:03/);
+  assert.match(html, /1999, 1:02:03/);
   assert.ok(!/<b>/.test(html), 'titles from the Archive are escaped');
   const card = ui.progressCardHTML({ id: 'x_1', title: 'T', author: 'A', cover: 'c', chapterIndex: 1, chapterCount: 4, position: 75 });
   assert.match(card, /href="\/book\/\?id=x_1"/);
-  assert.match(card, /Ch\. 2 of 4 · 1:15/);
+  assert.match(card, /Ch\. 2 of 4, 1:15/);
   assert.match(card, /width:38%/);
   assert.equal(ui.esc(null), '');
 });
