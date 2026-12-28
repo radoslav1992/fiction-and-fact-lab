@@ -3,6 +3,7 @@
 // the reason each event sits on its stage. Everything comes from plot-diagram.mjs.
 import Layout from '../../../../layouts/Layout.astro';
 import PlotDiagram from '../../../../components/plot-diagram/PlotDiagram.astro';
+import ToolHead from '../../../../components/ToolHead.astro';
 import NextLabs from '../../../../components/NextLabs.astro';
 import { STAGES, TALES, eventsFor, climaxOf, diagramFromTale, exampleMeta, examplePath, practicePath, TOOL_PATH } from '../../../../lib/plot-diagram.mjs';
 
@@ -29,17 +30,11 @@ const resource = {
 ---
 <Layout title={meta.title} description={meta.description} section="Plot Diagram" crumbs={[['Plot Diagram Builder', TOOL_PATH], [`Example: ${tale.title}`]]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(resource)} />
+  <ToolHead slug="plot-diagram" title={meta.heading} url={url} sheet="" crumbs={[['Plot Diagram Builder', TOOL_PATH], ['Example']]}>
+    <a class="btn" href={practicePath(tale)}>Sort these events yourself</a>
+  </ToolHead>
   <div class="wrap">
-    <div class="page-intro">
-      <div class="breadcrumb"><a href={TOOL_PATH}>Plot Diagram Builder</a> / Example</div>
-      <span class="eyebrow">Plot diagram example</span>
-      <h1>{meta.heading}</h1>
-      <p class="lede">The finished story mountain for {tale.title}, {tale.origin}, retold in our own words. It shows the exposition, rising action, climax, falling action and resolution, with the reason each event belongs where it is.</p>
-      <div class="page-actions">
-        <a class="btn primary" href={practicePath(tale)}>Sort these events yourself</a>
-        <a class="btn" href={TOOL_PATH}>Build your own plot diagram</a>
-      </div>
-    </div>
+    <p class="lede example-lede">The finished story mountain for {tale.title}, {tale.origin}, retold in our own words. It shows the exposition, rising action, climax, falling action and resolution, with the reason each event belongs where it is.</p>
 
     <PlotDiagram diagram={diagramFromTale(tale)} caption={`The plot diagram of ${tale.title}: ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][tale.events.length]} key events on the five stages of a story mountain.`} />
 
@@ -64,7 +59,7 @@ const resource = {
             <span class="pd-num" aria-hidden="true">{stage.number}</span>
             <div>
               <h3>{stage.name}{stage.also && <span class="muted"> ({stage.also})</span>}</h3>
-              <p class="pd-because">{stage.definition}</p>
+              <p class="muted">{stage.definition}</p>
               {eventsFor(tale, stage.id).map(event => <p><strong>{event.text}</strong> {event.why}</p>)}
             </div>
           </li>
@@ -91,8 +86,8 @@ const resource = {
 
     <section class="section" aria-labelledby="more-examples">
       <h2 id="more-examples">More plot diagram examples</h2>
-      <ul class="prose">
-        {others.map(item => <li><a class="tap" href={examplePath(item)}>Plot diagram of {item.title}</a></li>)}
+      <ul class="link-columns">
+        {others.map(item => <li><a href={examplePath(item)}>Plot diagram of {item.title}</a></li>)}
       </ul>
       {tale.slug === 'tortoise-and-the-hare'
         ? <p class="prose">Read the story itself: <a href="/tools/fables/tortoise-and-hare/">The Tortoise and the Hare, read aloud with questions</a>. There are nine more short fables in the <a href="/tools/fables/">Fables Read-Along</a>, each one a good story to diagram.</p>
@@ -100,3 +95,5 @@ const resource = {
     </section>
   </div>
 </Layout>
+
+<style>.example-lede { margin: 18px 0; }</style>

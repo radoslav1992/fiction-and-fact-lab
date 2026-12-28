@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ReadingSpeedTest from '../../../components/reading-speed/ReadingSpeedTest.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -62,18 +63,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Reading Speed" crumbs={[['Reading Speed Test']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="reading-speed" url={url} sheet="Printable record sheet" />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Words per minute test · Fluency</span>
-      <h1><span class="h1-line">Reading <span class="hl">Speed</span></span> <span class="h1-line">Test</span></h1>
-      <p class="lede">Read a short passage against the clock, see your words per minute, then answer {questionCount} questions to find out how much you understood. This free reading speed test has three levels for grades 2–8, and it keeps your results in your own browser so you can watch them change.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/reading-speed/activity/">Printable record sheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <ReadingSpeedTest />
+
+    <ToolAbout slug="reading-speed">Read a short passage against the clock, see your words per minute, then answer {questionCount} questions to find out how much you understood. This free reading speed test has three levels for grades 2–8, and it keeps your results in your own browser so you can watch them change.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/reading-speed/activity/', name: 'Fluency Record Sheet', text: 'One printable page: read a passage three times and work out your words per minute.' },
@@ -125,7 +119,7 @@ const app = {
           <thead><tr><th scope="col">Passage</th><th scope="col">Level</th><th scope="col">Kind</th><th scope="col">Words</th><th scope="col">Reading level</th></tr></thead>
           <tbody>
             {LEVELS.flatMap(level => passagesFor(level.id).map(passage => (
-              <tr><th scope="row">{passage.title}</th><td class="nowrap">{level.name} · {level.grades.toLowerCase()}</td><td>{KINDS[passage.kind]}</td><td>{wordCount(passage)}</td><td class="nowrap">{gradeLabel(readingGrade(passage))}</td></tr>
+              <tr><th scope="row">{passage.title}</th><td class="nowrap">{level.name}, {level.grades.toLowerCase()}</td><td>{KINDS[passage.kind]}</td><td>{wordCount(passage)}</td><td class="nowrap">{gradeLabel(readingGrade(passage))}</td></tr>
             )))}
           </tbody>
         </table>

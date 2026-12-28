@@ -12,15 +12,15 @@ export const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': 
 /* ------------------------------------------------------ measuring text */
 
 // Advance widths in thousandths of an em for the characters from space (32) to ~ (126), measured in Chromium:
-// Atkinson Hyperlegible regular, bold and italic, and Literata bold (the display font).
+// Andika regular, bold and italic, and Literata extra bold (the display font).
 const WIDTHS = {
-  regular: [280,281,301,655,594,927,705,160,300,300,433,602,205,368,205,377,648,402,549,574,614,583,598,510,615,598,205,205,553,602,553,520,780,626,619,656,673,567,548,710,690,414,510,627,539,820,689,727,601,753,618,596,558,690,589,840,623,595,607,315,377,315,552,396,268,526,566,500,564,539,311,560,546,278,254,490,239,841,546,552,566,576,340,471,324,536,441,654,461,429,460,319,233,319,555],
-  bold: [320,283,410,783,619,977,702,222,366,366,434,618,243,374,243,442,652,448,586,605,626,612,632,543,625,561,243,243,573,618,573,614,754,690,639,673,686,580,544,719,679,458,560,659,537,842,700,764,626,781,654,619,617,663,656,883,699,687,621,333,442,333,589,430,314,553,596,520,596,566,367,597,572,315,259,567,314,886,572,573,596,601,372,534,379,570,526,723,533,518,516,370,234,370,533],
-  italic: [280,284,334,634,610,1000,691,193,301,302,439,619,209,372,208,371,654,403,565,580,636,575,605,537,617,601,208,210,613,658,613,527,784,627,625,661,674,565,546,712,694,414,509,623,541,824,693,728,597,748,610,609,558,693,592,844,624,598,613,317,519,317,552,413,272,521,555,495,555,542,320,555,548,270,258,487,259,846,550,547,556,555,353,479,324,540,444,658,462,435,467,322,289,322,539],
-  display: [213,361,432,633,605,849,837,254,395,395,466,582,315,361,324,403,632,437,567,580,613,542,596,536,591,591,324,315,582,582,582,560,914,721,689,691,790,615,593,755,840,417,584,788,619,974,750,772,650,773,742,597,700,749,719,1023,748,702,649,370,402,370,572,470,500,569,659,535,663,555,401,615,670,352,333,652,349,983,670,626,664,651,527,477,403,659,596,882,603,567,517,422,248,422,590],
+  regular: [269,373,501,586,586,745,597,295,388,388,502,586,317,420,313,488,586,586,586,586,586,586,586,586,586,586,313,317,586,586,586,513,831,681,627,662,701,566,562,693,720,476,471,640,527,877,732,713,584,720,637,574,618,703,667,1016,647,645,601,386,488,386,415,622,283,562,564,498,581,535,366,549,574,276,291,505,276,823,579,557,571,552,435,471,408,579,523,757,530,518,508,488,337,488,544],
+  bold: [269,381,530,606,606,764,662,305,420,420,508,586,325,437,347,527,606,606,606,606,606,606,606,606,606,606,347,347,586,586,586,532,851,725,676,676,725,592,586,719,740,510,503,698,552,906,754,732,623,754,674,607,618,728,715,1043,667,666,610,415,527,415,430,632,313,613,593,499,618,542,391,579,603,313,327,556,313,859,608,566,603,591,486,505,432,608,539,767,579,537,518,508,337,508,544],
+  italic: [259,363,491,576,576,735,587,286,378,378,492,576,308,410,303,479,576,576,576,576,576,576,576,576,576,576,303,308,576,576,576,503,821,681,621,655,694,557,552,687,710,466,486,616,518,872,723,707,581,712,632,564,608,693,657,1006,637,635,591,376,491,376,405,612,273,553,559,483,644,509,369,542,579,271,294,517,281,820,584,553,579,544,444,461,398,574,460,759,493,477,472,479,327,479,535],
+  display: [200,346,469,704,615,942,852,271,371,371,451,582,325,329,327,527,638,418,555,567,633,565,612,565,611,607,327,326,582,582,582,571,1002,768,710,717,786,681,654,778,842,422,587,802,656,977,841,787,684,803,756,623,752,772,770,1122,785,764,706,364,532,364,582,470,500,601,673,570,685,593,452,633,706,383,354,709,377,1013,714,647,685,666,583,526,459,702,642,926,624,634,562,365,461,365,582],
 };
 // Curly quotes, dashes and the ellipsis (the widest of the four fonts, so a line never runs over).
-const PUNCTUATION = { '’': 310, '‘': 315, '“': 525, '”': 525, '–': 510, '—': 1000, '…': 900 };
+const PUNCTUATION = { '’': 378, '‘': 374, '“': 642, '”': 620, '–': 540, '—': 1000, '…': 948 };
 // A little room for the fallback fonts, whose letters are not exactly as wide.
 const SAFETY = 1.04;
 
@@ -87,6 +87,7 @@ const BOX_PAD = 12, HEAD = 40, FONT = 15, LINE = 20, PARAGRAPH = 6;
 const MARK = 13;                                // radius of the numbered markers on the line
 const MAX_HILL = 430;
 const TITLE_X = 448, TITLE_FONT = 19, TITLE_LINE = 24, TITLE_WIDTH = 210;
+const PLATE_X = 14, PLATE_Y = 9, PLATE_UP = 14;   // the title's label: its padding, and how far above the ground it sits
 
 const n = value => Math.round(value * 10) / 10;
 const textAt = (x, y, cls, text, anchor) => `<text x="${n(x)}" y="${n(y)}" class="${cls}"${anchor ? ` text-anchor="${anchor}"` : ''}>${escapeHtml(text)}</text>`;
@@ -111,7 +112,7 @@ function stageBlock(stage, text, opts) {
 }
 
 /**
- * Where everything on the mountain goes for a diagram: { width, height, peak, base, boxes, markers, title, notes }.
+ * Where everything on the mountain goes for a diagram: { width, height, peak, base, boxes, markers, title, plate, notes }.
  * opts.prompts shows each stage's question in an empty box; opts.blank ({ lines, gap }) draws a worksheet
  * with ruled lines and no text.
  */
@@ -128,8 +129,9 @@ export function layoutDiagram(diagram, opts = {}) {
   const titleHeight = title.lines.length * TITLE_LINE + (title.author ? 20 : 0) + (title.placeholder ? 22 : 0);
   const titleWidth = Math.max(0, ...title.lines.map(line => textWidth(line.text, TITLE_FONT, 'display')), title.author ? textWidth(title.author, 13.5) : 0, title.placeholder ? 80 : 0);
   // How far up the mountain (0 at the ground, 1 at the peak) a line this wide still fits between the slopes.
-  const room = Math.max(0.08, Math.min((TITLE_X - FOOT_L - titleWidth / 2 - 12) / (PEAK_X - FOOT_L), (FOOT_R - TITLE_X - titleWidth / 2 - 12) / (FOOT_R - PEAK_X)));
-  const hill = Math.max(opts.blank ? opts.blank.hill ?? 120 : 190, titleHeight ? (titleHeight + 16) / room : 0);
+  const plate = titleHeight ? { w: titleWidth + 2 * PLATE_X, h: titleHeight + 2 * PLATE_Y } : null;
+  const room = plate ? Math.max(0.08, Math.min((TITLE_X - FOOT_L - plate.w / 2 - 4) / (PEAK_X - FOOT_L), (FOOT_R - TITLE_X - plate.w / 2 - 4) / (FOOT_R - PEAK_X))) : 1;
+  const hill = Math.max(opts.blank ? opts.blank.hill ?? 120 : 190, plate ? (plate.h + PLATE_UP) / room : 0);
 
   let peak = PAD + blocks.climax.height + MARK + 11;
   const base = Math.max(peak + hill, PAD + Math.max(blocks.rising.height, blocks.falling.height) + MARK + 19);
@@ -161,14 +163,30 @@ export function layoutDiagram(diagram, opts = {}) {
   if (rows.length) notes = { x: (FOOT_L + FOOT_R) / 2 - NOTES / 2, y: ground, w: NOTES, h: 10 + rows.reduce((sum, row) => sum + 18 + row.lines.length * 19 + 6, 0) + 4, rows };
 
   const height = Math.max(boxes.exposition.y + boxes.exposition.h, boxes.resolution.y + boxes.resolution.h, notes ? notes.y + notes.h : 0) + PAD;
-  return { width: W, height: Math.ceil(height), peak, base, boxes, markers, title, notes };
+  return { width: W, height: Math.ceil(height), peak, base, boxes, markers, title, plate, notes };
+}
+
+// The mountain itself, cut from paper: a sunny side, a shaded side, and snow on the peak. The ridge between the
+// two sides zigzags down from the peak; each point is [how far down (0 to 1), how far right of the peak line].
+const RIDGE = [[0.2, 0.045], [0.38, 0], [0.57, 0.07], [0.76, 0], [1, 0.09]];
+export function hillSvg(left, peakX, peakY, right, base) {
+  const height = base - peakY, wide = right - left;
+  const down = (t, dx) => [peakX + dx * wide, peakY + t * height];
+  const onLeft = t => [peakX - t * (peakX - left), peakY + t * height];
+  const onRight = t => [peakX + t * (right - peakX), peakY + t * height];
+  const path = points => `M${points.map(([x, y]) => `${n(x)},${n(y)}`).join('L')}z`;
+  const ridge = RIDGE.map(([t, dx]) => down(t, dx));
+  const snow = [[peakX, peakY], ridge[0], ridge[1], down(0.29, -0.045), down(0.37, -0.1), onLeft(0.3)];
+  const snowShade = [[peakX, peakY], onRight(0.33), down(0.28, 0.115), down(0.4, 0.075), down(0.3, 0.045), ridge[1], ridge[0]];
+  return `<path class="pd-hill" d="${path([[left, base], [peakX, peakY], [right, base]])}"/>`
+    + `<path class="pd-shade" d="${path([[peakX, peakY], [right, base], ...[...ridge].reverse()])}"/>`
+    + `<path class="pd-snow" d="${path(snow)}"/><path class="pd-snow-shade" d="${path(snowShade)}"/>`;
 }
 
 function boxSvg(stage, box, filled) {
   const { x, y, w, h } = box;
   const out = [`<g class="pd-stage${filled ? '' : ' is-empty'}" data-stage="${stage.id}">`];
-  out.push(`<rect class="pd-box" x="${n(x)}" y="${n(y)}" width="${w}" height="${n(h)}" rx="5"/>`);
-  out.push(`<path class="pd-bar" d="M${n(x + 5)},${n(y)}h${w - 10}a5,5 0 0 1 5,5h-${w}a5,5 0 0 1 5,-5z"/>`);
+  out.push(`<rect class="pd-box" x="${n(x)}" y="${n(y)}" width="${w}" height="${n(h)}"/>`);
   out.push(`<circle class="pd-badge" cx="${n(x + BOX_PAD + 10)}" cy="${n(y + 23)}" r="10"/>`);
   out.push(textAt(x + BOX_PAD + 10, y + 27.6, 'pd-badge-n', stage.number, 'middle'));
   const nameX = x + BOX_PAD + 27;
@@ -208,10 +226,9 @@ export function diagramSvg(diagram, opts = {}) {
   const label = opts.label ?? (diagram.title ? `Story mountain for ${diagram.title}` : opts.blank ? 'A blank story mountain with five boxes to fill in' : 'Story mountain');
   const out = [`<svg class="pd-svg ${opts.className ?? 'pd-wide'}" viewBox="0 0 ${L.width} ${L.height}" role="img" aria-label="${escapeHtml(label)}">`];
 
-  // The mountain: soft highlighter inside, an ink line along the top, and an arrow where the story ends.
+  // The mountain, the line of the story over it, and an arrow where the story ends.
   const end = W - PAD - 9;
-  out.push(`<path class="pd-hill" d="M${FOOT_L},${n(base)}L${PEAK_X},${n(peak)}L${FOOT_R},${n(base)}z"/>`);
-  out.push(`<path class="pd-ground" d="M${FOOT_L},${n(base)}H${FOOT_R}"/>`);
+  out.push(hillSvg(FOOT_L, PEAK_X, peak, FOOT_R, base));
   out.push(`<path class="pd-line" d="M${PAD},${n(base)}H${FOOT_L}L${PEAK_X},${n(peak)}L${FOOT_R},${n(base)}H${end}"/>`);
   out.push(`<path class="pd-arrow" d="M${end - 4},${n(base - 9)}L${end + 9},${n(base)}L${end - 4},${n(base + 9)}z"/>`);
 
@@ -224,12 +241,16 @@ export function diagramSvg(diagram, opts = {}) {
   out.push(leader(boxes.rising, markers.rising, 'left'), leader(boxes.falling, markers.falling, 'right'));
   out.push(`<path class="pd-leader" d="M${PEAK_X},${n(boxes.climax.y + boxes.climax.h)}V${n(peak - MARK)}"/>`);
 
-  // The title, inside the mountain.
-  const { title } = L;
-  let at = base - 14 - (title.author ? 20 : 0) - (title.lines.length - 1) * TITLE_LINE;
-  for (const line of title.lines) { out.push(textAt(TITLE_X, at, 'pd-title', line.text, 'middle')); at += TITLE_LINE; }
-  if (title.author) out.push(textAt(TITLE_X, base - 16, 'pd-author', title.author, 'middle'));
-  if (title.placeholder) out.push(textAt(TITLE_X, base - 18, 'pd-prompt', title.placeholder, 'middle'));
+  // The title, on a label pasted on the mountain.
+  const { title, plate } = L;
+  if (plate) {
+    const top = base - PLATE_UP - plate.h;
+    out.push(`<rect class="pd-plate" x="${n(TITLE_X - plate.w / 2)}" y="${n(top)}" width="${n(plate.w)}" height="${n(plate.h)}"/>`);
+    let at = top + PLATE_Y - 6;
+    for (const line of title.lines) { at += TITLE_LINE; out.push(textAt(TITLE_X, at, 'pd-title', line.text, 'middle')); }
+    if (title.author) out.push(textAt(TITLE_X, at + 20, 'pd-author', title.author, 'middle'));
+    if (title.placeholder) out.push(textAt(TITLE_X, top + PLATE_Y + 16, 'pd-prompt', title.placeholder, 'middle'));
+  }
 
   for (const stage of STAGES) out.push(boxSvg(stage, boxes[stage.id], filled(stage.id) || Boolean(opts.blank)));
   for (const stage of STAGES) {
@@ -239,7 +260,7 @@ export function diagramSvg(diagram, opts = {}) {
 
   if (L.notes) {
     const { x, y, w, h, rows } = L.notes;
-    out.push(`<g class="pd-notes"><rect class="pd-notes-box" x="${n(x)}" y="${n(y)}" width="${w}" height="${n(h)}" rx="5"/>`);
+    out.push(`<g class="pd-notes"><rect class="pd-notes-box" x="${n(x)}" y="${n(y)}" width="${w}" height="${n(h)}"/>`);
     let line = y + 10;
     for (const row of rows) {
       line += 18;
@@ -262,7 +283,7 @@ const MINI_LABEL = { exposition: [48, 139, 'middle'], rising: [111, 62, 'end'], 
 /** A small mountain with the five numbered stages. `filled` says which stage ids have text (all, if left out). */
 export function miniMountainSvg(filled) {
   const out = ['<svg class="pd-svg pd-mini" viewBox="0 0 328 148" aria-hidden="true">'];
-  out.push('<path class="pd-hill" d="M87,112L169,30L233,112z"/><path class="pd-line" d="M8,112H87L169,30L233,112H312"/><path class="pd-arrow" d="M309,105L320,112L309,119z"/>');
+  out.push(hillSvg(87, 169, 30, 233, 112) + '<path class="pd-line" d="M8,112H87L169,30L233,112H312"/><path class="pd-arrow" d="M309,105L320,112L309,119z"/>');
   for (const stage of STAGES) {
     const [x, y] = MINI[stage.id], [lx, ly, anchor] = MINI_LABEL[stage.id];
     const empty = filled && !filled.includes(stage.id);
@@ -280,7 +301,7 @@ const ICON_PARTS = {
   falling: 'M33,8L45,25',
   resolution: 'M45,25H59',
 };
-/** A tiny mountain with one stage drawn in ink, to show where that stage is. */
+/** A tiny mountain with one stage picked out, to show where that stage is. */
 export const stageIconSvg = stageId =>
   `<svg class="pd-icon" viewBox="0 0 62 30" width="62" height="30" aria-hidden="true"><path class="pd-icon-line" d="M3,25H17L31,5L45,25H59"/><path class="pd-icon-part" d="${ICON_PARTS[stageId]}"/></svg>`;
 

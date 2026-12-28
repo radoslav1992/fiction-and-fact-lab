@@ -3,19 +3,29 @@
 // questions) is rendered here; tool.ts fills the mountain as the student types and runs the practice mode.
 import './plot-diagram.css';
 import { STAGES, EXTRAS, TALES, LIMITS, emptyDiagram } from '../../lib/plot-diagram.mjs';
-import { diagramHtml } from '../../lib/plot-diagram-view.mjs';
+import { diagramHtml, miniMountainSvg } from '../../lib/plot-diagram-view.mjs';
 import { site } from '../../lib/site.mjs';
 const host = new URL(site.url).hostname;
 ---
 <section class="pd" data-plot aria-label="Plot Diagram Builder">
-  <div class="pd-modes no-print" role="group" aria-label="What do you want to do?">
-    <button type="button" class="pd-mode" data-mode="build" aria-pressed="true">Build your own<small>for any story</small></button>
-    <button type="button" class="pd-mode" data-mode="sort" aria-pressed="false">Sort the events<small>practice on a story you know</small></button>
+  <div class="pd-bar no-print">
+    <div class="pd-modes" role="group" aria-label="What do you want to do?">
+      <button type="button" class="pd-mode" data-mode="build" aria-pressed="true">Build your own<small>for any story</small></button>
+      <button type="button" class="pd-mode" data-mode="sort" aria-pressed="false">Sort the events<small>practice on a story you know</small></button>
+    </div>
+    <div class="pd-actions">
+      <button type="button" class="btn primary" data-print-diagram>Print</button>
+      <button type="button" class="btn" data-copy-link>Copy a link to this diagram</button>
+      <button type="button" class="btn pd-big" data-big aria-pressed="false">Bigger diagram</button>
+      <button type="button" class="btn is-quiet" data-clear>Clear</button>
+    </div>
   </div>
 
   <div class="pd-build" data-panel="build">
     <form class="pd-form no-print" data-form autocomplete="off">
       <h2>Your story</h2>
+      <!-- On a phone the big mountain is below the boxes, so a small one stays above them and fills in too. -->
+      <div class="pd-peek" data-peek set:html={miniMountainSvg([])} />
       <div class="pd-field">
         <label for="pd-title">Story title</label>
         <input id="pd-title" type="text" data-field="title" maxlength={LIMITS.title} />
@@ -54,25 +64,19 @@ const host = new URL(site.url).hostname;
 
     <div class="pd-view">
       <p class="note pd-shared no-print" data-shared hidden><span data-shared-text></span> <button type="button" class="btn small" data-restore hidden>Go back to my own diagram</button></p>
-      <div class="pd-actions no-print">
-        <button type="button" class="btn primary" data-print-diagram>Print</button>
-        <button type="button" class="btn" data-copy-link>Copy a link to this diagram</button>
-        <button type="button" class="btn pd-big" data-big aria-pressed="false">Bigger diagram</button>
-        <button type="button" class="btn is-quiet" data-clear>Clear</button>
-      </div>
       <p class="pd-status no-print" role="status" data-build-status></p>
       <div class="pd-linkbox no-print" data-link-box hidden>
         <label for="pd-link">The link to this diagram</label>
         <input id="pd-link" type="text" readonly spellcheck="false" data-link-field />
       </div>
       <div class="pd-print-head">
-        <div><span class="eyebrow">Plot diagram · story mountain</span><strong>My plot diagram</strong></div>
+        <strong>My plot diagram</strong>
         <div class="name-lines" aria-hidden="true"><span>Name</span><span>Class</span><span>Date</span></div>
       </div>
       <div class="pd-canvas">
         <div class="pd-figure" data-figure set:html={diagramHtml(emptyDiagram(), { prompts: true })} />
       </div>
-      <p class="pd-print-foot">Made with the Plot Diagram Builder · {host}/tools/plot-diagram/</p>
+      <p class="pd-print-foot">Made with the Plot Diagram Builder, {host}/tools/plot-diagram/</p>
     </div>
   </div>
 
@@ -112,7 +116,7 @@ const host = new URL(site.url).hostname;
         <button type="button" class="btn small" data-drop>Put it down</button>
       </div>
       <div class="pd-board">
-        <svg class="pd-board-hill" viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true"><path class="pd-hill" d="M200,90L500,8L800,90z"/><path class="pd-line" d="M4,90H200L500,8L800,90H996"/></svg>
+        <svg class="pd-board-hill" viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true"><path class="pd-hill" d="M200,90L500,8L800,90z"/><path class="pd-shade" d="M500,8L800,90H545L486,66L522,48L488,34L512,22z"/><path class="pd-line" d="M4,90H200L500,8L800,90H996"/></svg>
         <div class="pd-zones" data-zones></div>
       </div>
       <div class="pd-sort-actions">

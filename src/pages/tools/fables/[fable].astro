@@ -4,17 +4,16 @@
 import Layout from '../../../layouts/Layout.astro';
 import FableReader from '../../../components/fables/FableReader.astro';
 import FableQuiz from '../../../components/fables/FableQuiz.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import { site } from '../../../lib/site.mjs';
-import { FABLES, SAYINGS, QUIZ_LENGTH_WORD, titleLines, nextFable, fablePath, pageTitle, pageDescription, storyText, wordCount, minutesLabel, minutesIso } from '../../../lib/fables.mjs';
+import { FABLES, SAYINGS, QUIZ_LENGTH_WORD, nextFable, fablePath, pageTitle, pageDescription, storyText, wordCount, minutesLabel, minutesIso } from '../../../lib/fables.mjs';
 
 export function getStaticPaths() {
   return FABLES.map(fable => ({ params: { fable: fable.slug }, props: { fable } }));
 }
 const { fable } = Astro.props;
 const next = nextFable(fable);
-const lines = titleLines(fable.title);
 const url = new URL(fablePath(fable), Astro.site).href;
 const hubUrl = new URL('/tools/fables/', Astro.site).href;
 const host = new URL(site.url).hostname;
@@ -51,37 +50,36 @@ const work = {
 ---
 <Layout title={pageTitle(fable)} description={pageDescription(fable)} section="Fables" crumbs={[['Fables Read-Along', '/tools/fables/'], [fable.title]]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(work)} />
-  <article class="wrap fb-page">
-    <div class="breadcrumb no-print" style="padding-top:22px"><a href="/tools/fables/">Fables Read-Along</a> / Fable {fable.number} of {FABLES.length}</div>
-    <header class="page-intro" style="padding-top:0">
-      <div>
-        <span class="eyebrow">Aesop’s fable · {fable.theme}</span>
-        <h1><span class="h1-line">{lines[0]}</span> <span class="h1-line">{lines[1]}</span></h1>
-      </div>
-      <div class="name-lines fb-print-only" aria-hidden="true"><span>Name</span><span>Class</span><span>Date</span></div>
-      <p class="lede">{fable.summary}</p>
-      <p class="fb-meta">{wordCount(fable)} words · {minutesLabel(fable)} read aloud · {fable.characters.length === 1 ? 'Character' : 'Characters'}: {listOf(fable.characters)}</p>
-      <div class="page-actions no-print">
-        <button class="btn" type="button" data-print>Print this fable</button>
-        <ClassroomShare url={url} />
-      </div>
-    </header>
+  <article>
+  <ToolHead slug="fables" title={fable.title} url={url} sheet="" crumbs={[['Fables Read-Along', '/tools/fables/'], [`Fable ${fable.number} of ${FABLES.length}`]]}>
+    <button class="btn" type="button" data-print>Print this fable</button>
+  </ToolHead>
+  <div class="wrap fb-page">
+    <div class="name-lines fb-print-only" aria-hidden="true"><span>Name</span><span>Class</span><span>Date</span></div>
 
-    <FableReader fable={fable} />
+    <div class="fb-spread">
+      <FableReader fable={fable} />
 
-    <section class="fb-block" aria-labelledby="fb-words">
-      <h2 id="fb-words">Words to know</h2>
-      <dl class="fb-vocab">
-        {fable.vocabulary.map(item => <div><dt>{item.word}</dt><dd>{item.meaning}</dd></div>)}
-      </dl>
-    </section>
+      <section class="fb-words" aria-labelledby="fb-words">
+        <h2 id="fb-words">Words to know</h2>
+        <dl class="fb-vocab">
+          {fable.vocabulary.map(item => <div><dt>{item.word}</dt><dd>{item.meaning}</dd></div>)}
+        </dl>
+      </section>
+    </div>
 
     <FableQuiz fable={fable} />
 
-    <section class="fb-block fb-talk" aria-labelledby="fb-talk">
+    <section class="section fb-talk" aria-labelledby="fb-talk">
       <h2 id="fb-talk">Talk about it</h2>
       <p class="fb-prompt">{fable.discussion}</p>
       <div class="write-lines fb-print-only" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="section fb-summary" aria-labelledby="fb-summary">
+      <h2 id="fb-summary">The fable in short</h2>
+      <p class="lede">{fable.summary}</p>
+      <p>{fable.theme}. {wordCount(fable)} words, {minutesLabel(fable)} read aloud. {fable.characters.length === 1 ? 'Character' : 'Characters'}: {listOf(fable.characters)}.</p>
     </section>
 
     <NextLabs heading="Keep going" items={[
@@ -103,6 +101,7 @@ const work = {
       </ul>
       <p><a href={diagram.href}>{diagram.text}</a>.</p>
     </section>
-    <p class="fb-foot fb-print-only">Free from {site.name} · {host}{fablePath(fable)} · Retold from the traditional fable credited to Aesop.</p>
+    <p class="fb-foot fb-print-only">Free from {site.name}, {host}{fablePath(fable)}. Retold from the traditional fable credited to Aesop.</p>
+  </div>
   </article>
 </Layout>

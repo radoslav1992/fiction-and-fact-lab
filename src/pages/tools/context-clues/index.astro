@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ContextCluesGame from '../../../components/context-clues/ContextCluesGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -56,18 +57,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Context Clues" crumbs={[['Context Clues Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="context-clues" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Vocabulary game · Word meanings</span>
-      <h1><span class="h1-line">Context <span class="hl">Clues</span></span> <span class="h1-line">Game</span></h1>
-      <p class="lede">Read a sentence with one harder word in it and work out what the word means from the words around it. This free game has three levels for grades 2–8 and shows you the clue after every answer.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/context-clues/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <ContextCluesGame />
+
+    <ToolAbout slug="context-clues">Read a sentence with one harder word in it and work out what the word means from the words around it. This free game has three levels for grades 2–8 and shows you the clue after every answer.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/context-clues/activity/', name: 'Context Clues Worksheet', text: 'One printable page: eight sentences, the type of clue, and two sentences of your own.' },
@@ -117,7 +111,7 @@ const app = {
       <div class="prose">
         <h2>Four steps for a word you do not know</h2>
       </div>
-      <ol class="cc-steps">
+      <ol class="step-row">
         <li><strong>Read on.</strong> Do not stop at the word. Finish the sentence, and read the one before it and the one after it.</li>
         <li><strong>Hunt for the clue.</strong> Look for a signal word, punctuation that sets a meaning apart, a similar word, an opposite or a list of examples.</li>
         <li><strong>Make a guess.</strong> Say what you think the word means, in your own words.</li>

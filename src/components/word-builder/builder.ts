@@ -64,7 +64,7 @@ if (root) {
     level = newLevel;
     for (const button of root!.querySelectorAll<HTMLElement>('[data-level]')) button.setAttribute('aria-pressed', String(Number(button.dataset.level) === level));
     const info = levelById(level);
-    $('[data-level-about]').innerHTML = `${escapeHtml(info.about)} <span class="wb-count">${buildableFor(level).length} words to build.</span>`;
+    $('[data-level-about]').innerHTML = `${textHtml(info.about)} <span class="wb-count">${buildableFor(level).length} words to build.</span>`;
     $('[data-middle-label]').textContent = level === 3 ? 'Root' : 'Base word';
     const middles = middlesFor(level);
     if (!keepMiddle || !middles.some(item => item.text === middle)) { middle = level === 1 ? 'happy' : level === 2 ? 'agree' : 'port'; before = null; after = null; }
@@ -108,7 +108,7 @@ if (root) {
     places = [];
     $('[data-number]').textContent = String(index + 1);
     prompt.textContent = question.prompt;
-    card.className = 'wb-card';
+    card.className = 'g-card';
     feedback.hidden = true;
     const breaking = question.kind === 'break';
     shown.hidden = question.kind !== 'part';
@@ -123,7 +123,7 @@ if (root) {
       updateCuts();
     } else {
       cutter.innerHTML = '';
-      optionBox.innerHTML = question.options.map((option: string, i: number) => `<button type="button" class="wb-option" data-option="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(option)}</span></button>`).join('');
+      optionBox.innerHTML = question.options.map((option: string, i: number) => `<button type="button" class="g-pick" data-option="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(option)}</span></button>`).join('');
     }
     dots.forEach((dot, i) => { dot.className = i < index ? (results[i] ? 'is-right' : 'is-wrong') : i === index ? 'is-current' : ''; });
     card.focus({ preventScroll: true });
@@ -151,7 +151,7 @@ if (root) {
     checkRow.hidden = true;
     hint.hidden = true;
     verdict.innerHTML = `${right ? ICON.right : ICON.wrong}<span>${right ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `wb-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${right ? 'is-right' : 'is-wrong'}`;
     $('[data-split]').innerHTML = splitHtml(question.word);
     $('[data-why]').innerHTML = textHtml(explain(question.word));
     next.textContent = index === ROUND_LENGTH - 1 ? 'See your results' : 'Next question';
@@ -171,7 +171,7 @@ if (root) {
     $('[data-message]').textContent = resultMessage(score);
     const missed = round.map((question, i) => ({ question, i })).filter(({ i }) => !results[i]);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="wb-missed">${missed.map(({ question, i }) => `<li><p><strong>${escapeHtml(question.prompt)}</strong></p><p class="wb-line">${splitHtml(question.word)}</p><p>You answered “${textHtml(chosen[i])}”. ${textHtml(explain(question.word))}</p></li>`).join('')}</ol>`
+      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="g-missed">${missed.map(({ question, i }) => `<li><p><strong>${escapeHtml(question.prompt)}</strong></p><p class="wb-line">${splitHtml(question.word)}</p><p>You answered “${textHtml(chosen[i])}”. ${textHtml(explain(question.word))}</p></li>`).join('')}</ol>`
       : '';
     const link = `${location.origin}${location.pathname}?mode=challenge&level=${level}&round=${seed}`;
     $('[data-round-number]').textContent = String(seed);
@@ -191,7 +191,7 @@ if (root) {
     results = [];
     chosen = [];
     const info = levelById(level);
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-score]').textContent = '0';
     // For teachers' links and for testing: which round is on screen.
     root!.dataset.gameRound = String(seed);

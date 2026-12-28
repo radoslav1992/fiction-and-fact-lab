@@ -71,7 +71,7 @@ if (root) {
     showStep('main');
     $('[data-number]').textContent = String(index + 1);
     paragraph.innerHTML = paragraphHtml(item);
-    options.innerHTML = choices.map((option, i) => `<button type="button" class="mi-option" data-option="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span class="mi-option-text">${escapeHtml(option.text)}</span></button>`).join('');
+    options.innerHTML = choices.map((option, i) => `<button type="button" class="g-pick mi-option" data-option="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span class="mi-option-text">${escapeHtml(option.text)}</span></button>`).join('');
     feedback.hidden = true;
     drawDots();
     card.focus({ preventScroll: true });
@@ -98,7 +98,7 @@ if (root) {
     });
     const explanation = right ? explainMain(item) : `${whyNot(item, chosen)} The main idea is: “${item.options.main}” ${explainMain(item)}`;
     verdict.innerHTML = `${right ? ICON.right : ICON.wrong}<span>${right ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `mi-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${right ? 'is-right' : 'is-wrong'}`;
     why.textContent = explanation;
     next.textContent = 'Next: sort the sentences';
     feedback.hidden = false;
@@ -163,7 +163,7 @@ if (root) {
       ? `You sorted all ${marked.total} sentences correctly.`
       : `You sorted ${marked.correct} of ${marked.total} sentences correctly. The point is for getting them all.`;
     verdict.innerHTML = `${marked.all ? ICON.right : ICON.wrong}<span>${marked.all ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `mi-verdict ${marked.all ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${marked.all ? 'is-right' : 'is-wrong'}`;
     why.textContent = `${summary} A sentence supports the main idea when it gives a fact or an example that helps to show it.`;
     next.textContent = index === ROUND_LENGTH - 1 ? 'See your results' : 'Next paragraph';
     feedback.hidden = false;
@@ -187,7 +187,7 @@ if (root) {
     $('[data-message]').textContent = resultMessage(score);
     const missed = round.map((question, i) => ({ question, result: results[i] })).filter(({ result }) => !result.main || !result.sort);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The paragraph to look at again' : `The ${missed.length} paragraphs to look at again`}</h3><ol class="mi-missed">${missed.map(({ question, result }) => {
+      ? `<h3>${missed.length === 1 ? 'The paragraph to look at again' : `The ${missed.length} paragraphs to look at again`}</h3><ol class="g-missed">${missed.map(({ question, result }) => {
         const { item } = question;
         const lines = [`<p class="mi-paragraph">${paragraphHtml(item, true)}</p>`, `<p><strong>Main idea:</strong> ${escapeHtml(item.options.main)}</p>`];
         if (!result.main) lines.push(`<p>You chose “${escapeHtml(item.options[result.chosen])}” ${escapeHtml(whyNot(item, result.chosen))}</p>`);
@@ -214,7 +214,7 @@ if (root) {
     index = 0;
     results = [];
     const info = LEVELS.find(item => item.id === level)!;
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-score]').textContent = '0';
     // For teachers' links and for testing: which round is on screen.
     root!.dataset.gameLevel = String(level);

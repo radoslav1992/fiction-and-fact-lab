@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import MainIdeaGame from '../../../components/main-idea/MainIdeaGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -55,18 +56,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Main Idea" crumbs={[['Main Idea and Details Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="main-idea" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Comprehension game · Main idea and supporting details</span>
-      <h1><span class="h1-line"><span class="hl">Main Idea</span> and</span> <span class="h1-line">Details Game</span></h1>
-      <p class="lede">Read a short paragraph, choose its main idea, then sort the sentences that support it from the ones that do not belong. This free game has three levels for grades 2–8 and tells you why each wrong answer is wrong: a detail, too broad or off topic.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/main-idea/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <MainIdeaGame />
+
+    <ToolAbout slug="main-idea">Read a short paragraph, choose its main idea, then sort the sentences that support it from the ones that do not belong. This free game has three levels for grades 2–8 and tells you why each wrong answer is wrong: a detail, too broad or off topic.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/main-idea/activity/', name: 'Main Idea and Details Worksheet', text: 'One printable page: two paragraphs to take apart and one main idea to write.' },

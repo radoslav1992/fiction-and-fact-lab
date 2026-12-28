@@ -1,17 +1,16 @@
 ---
-// The ten fables as cards, rendered on the server. hub.ts adds the best quiz score this browser has kept.
+// The ten fables as a contents page, rendered on the server. hub.ts adds the best quiz score this browser has kept.
 import './fables.css';
 import { FABLES, fablePath, wordCount, minutesLabel } from '../../lib/fables.mjs';
 ---
 <ol class="fb-list">
   {FABLES.map(fable => (
-    <li class="card">
-      <span class="eyebrow">Fable {fable.number} · {fable.theme}</span>
+    <li>
+      <span class="fb-list-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="#1C2150"><path d="M5 3v18l15-9z"/></svg></span>
       <h3><a href={fablePath(fable)}>{fable.title}</a></h3>
       <p>{fable.summary}</p>
-      <p class="fb-list-meta">{wordCount(fable)} words · {minutesLabel(fable)} read aloud</p>
+      <p class="fb-list-meta">{fable.theme}. {wordCount(fable)} words, {minutesLabel(fable)} read aloud.</p>
       <p class="fb-list-best" data-fable-best={fable.slug}></p>
-      <p class="page-actions"><a class="btn primary" href={fablePath(fable)}>Read and listen<span class="visually-hidden">: {fable.title}</span></a></p>
     </li>
   ))}
 </ol>

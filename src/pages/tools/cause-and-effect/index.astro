@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import CauseEffectGame from '../../../components/cause-and-effect/CauseEffectGame.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -54,18 +55,11 @@ const app = {
 ---
 <Layout title={title} description={description} section="Cause and Effect" crumbs={[['Cause and Effect Game']]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+  <ToolHead slug="cause-and-effect" url={url} />
   <div class="wrap">
-    <div class="page-intro">
-      <span class="eyebrow">Sentence game · Comprehension</span>
-      <h1><span class="h1-line">Cause and <span class="hl">Effect</span></span> <span class="h1-line">Game</span></h1>
-      <p class="lede">Read a sentence and find what happened and why. This free game has three levels for grades 2–8: tap the cause or the effect, spot the signal word, match causes to effects, and follow a chain of events through a paragraph.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/cause-and-effect/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <CauseEffectGame />
+
+    <ToolAbout slug="cause-and-effect">Read a sentence and find what happened and why. This free game has three levels for grades 2–8: tap the cause or the effect, spot the signal word, match causes to effects, and follow a chain of events through a paragraph.</ToolAbout>
 
     <NextLabs heading="Keep going" items={[
       { href: '/tools/cause-and-effect/activity/', name: 'Cause and Effect Worksheet', text: 'One printable page: mark eight sentences, match five pairs and draw a chain.' },

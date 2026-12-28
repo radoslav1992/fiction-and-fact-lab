@@ -1,6 +1,7 @@
 ---
 // The Reading Level Checker. The default sample is analyzed and rendered here on the server, so the page shows
 // real results before any JavaScript runs; checker.ts then redraws the same elements as the reader types.
+import '../../styles/game.css';
 import './reading.css';
 import { analyze, LONG_SENTENCE_WORDS, LONG_WORD_SYLLABLES, SILENT_WPM, ALOUD_WPM } from '../../lib/readability.mjs';
 import { display, notices, markedHtml, FORMULAS, MARK_LABELS, MARKED_WORD_LIMIT } from '../../lib/readability-view.mjs';
@@ -11,7 +12,7 @@ const analysis = analyze(start.text);
 const d = display(analysis);
 const samples = [...SAMPLES, WORKSHEET_PASSAGE];
 ---
-<section class="rl" data-checker aria-label="Reading Level Checker">
+<section class="g rl" data-checker aria-label="Reading Level Checker">
   <div class="rl-grid">
     <div class="rl-input">
       <label class="rl-label" for="rl-text">Type or paste your text</label>
@@ -37,7 +38,7 @@ const samples = [...SAMPLES, WORKSHEET_PASSAGE];
         <span class="rl-kicker">Flesch Reading Ease</span>
         <p class="rl-ease-score"><strong data-out="ease">{d.ease}</strong> <span data-out="easeLabel">{d.easeLabel}</span></p>
         <div class="rl-meter" data-meter style={`--ease:${d.easePosition}`} aria-hidden="true"><span class="rl-meter-mark"></span></div>
-        <div class="rl-meter-ends" aria-hidden="true"><span>0 · very difficult</span><span>100 · very easy</span></div>
+        <div class="rl-meter-ends" aria-hidden="true"><span>0, very difficult</span><span>100, very easy</span></div>
       </div>
       <dl class="rl-counts">
         <div><dt>Words</dt><dd data-out="words">{d.words}</dd></div>

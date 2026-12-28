@@ -81,7 +81,7 @@ if (root) {
       sentenceBox.innerHTML = tappableHtml(sentence);
       setPaint(PARTS[0].id);
     }
-    card.className = 'pos-card';
+    card.className = 'g-card';
     sentenceBox.dataset.mode = mode;
     palette.hidden = mode !== 'color';
     choices.hidden = mode !== 'name';
@@ -139,7 +139,7 @@ if (root) {
     const rightWords = check.marks.filter(mark => mark === 'hit').length;
     const headline = check.right ? 'Correct!' : mode === 'color' ? `${rightWords} of ${sentence.words.length} words right.` : 'Not quite.';
     verdict.innerHTML = `${check.right ? ICON.right : ICON.wrong}<span>${headline}</span>`;
-    verdict.className = `pos-verdict ${check.right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${check.right ? 'is-right' : 'is-wrong'}`;
     answerText.textContent = mode === 'color' ? 'Here is the reason for every word.' : `${answerLine(question)} Here is every word in the sentence.`;
     why.innerHTML = whyListHtml(question, check, value);
     next.textContent = index === round.length - 1 ? 'See your results' : 'Next sentence';
@@ -181,7 +181,7 @@ if (root) {
       + `<table class="pos-tally"><caption class="visually-hidden">How you did on each part of speech</caption><tbody>${rows}</tbody></table>`;
     const missed = round.map((question, i) => ({ question, i })).filter(({ i }) => !checks[i].right);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The sentence you missed' : `The ${missed.length} sentences you missed`}</h3><ol class="pos-missed">${missed.map(({ question, i }) => `<li><p class="pos-sentence">${taggedHtml(question.sentence, checks[i].marks)}</p><p>${escapeHtml(describe(question, given[i]))} ${escapeHtml(question.mode === 'tap' ? answerLine(question) : '')}</p><ul class="pos-why">${whyListHtml(question, checks[i], given[i], true)}</ul></li>`).join('')}</ol>`
+      ? `<h3>${missed.length === 1 ? 'The sentence you missed' : `The ${missed.length} sentences you missed`}</h3><ol class="g-missed">${missed.map(({ question, i }) => `<li><p class="pos-sentence">${taggedHtml(question.sentence, checks[i].marks)}</p><p>${escapeHtml(describe(question, given[i]))} ${escapeHtml(question.mode === 'tap' ? answerLine(question) : '')}</p><ul class="pos-why">${whyListHtml(question, checks[i], given[i], true)}</ul></li>`).join('')}</ol>`
       : '';
     const link = `${location.origin}${location.pathname}?level=${level}&round=${seed}`;
     $('[data-round-number]').textContent = String(seed);
@@ -202,7 +202,7 @@ if (root) {
     checks = [];
     given = [];
     const info = levelById(level);
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-length]').textContent = String(round.length);
     $('[data-score]').textContent = '0';
     dotList.innerHTML = round.map(() => '<li></li>').join('');

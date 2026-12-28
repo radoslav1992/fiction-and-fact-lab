@@ -39,7 +39,7 @@ if (root) {
     if (question.mode === 'clue') return `Tap a word that is a clue to what ${word} means.`;
     return `What type of clue tells you what ${word} means?`;
   };
-  const optionButton = (text: string, i: number) => `<button type="button" class="cc-option" data-pick="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(text)}</span></button>`;
+  const optionButton = (text: string, i: number) => `<button type="button" class="g-pick" data-pick="${i}"><kbd aria-hidden="true">${i + 1}</kbd><span>${escapeHtml(text)}</span></button>`;
 
   function ask() {
     const question = round[index];
@@ -48,21 +48,21 @@ if (root) {
     $('[data-number]').textContent = String(index + 1);
     prompt.textContent = promptFor(question);
     sentence.innerHTML = sentenceHtml(item);
-    card.className = 'cc-card';
+    card.className = 'g-card';
     feedback.hidden = true;
     options.hidden = mode === 'clue';
     wordPicks.hidden = mode !== 'clue';
     if (mode === 'meaning') {
-      options.className = 'cc-options';
+      options.className = 'g-picks';
       options.innerHTML = question.options.map(optionButton).join('');
     } else if (mode === 'type') {
-      options.className = 'cc-options cc-types';
+      options.className = 'g-picks cc-types';
       options.innerHTML = CLUE_TYPES.map((type, i) => optionButton(type.name, i)).join('');
     } else {
       // Every word is a button except the word being asked about.
       wordPicks.innerHTML = words(item).map((word, i) => (word.target
-        ? `<span class="cc-pick is-target">${escapeHtml(word.text)}</span>`
-        : `<button type="button" class="cc-pick" data-pick="${i}">${escapeHtml(word.text)}</button>`)).join('');
+        ? `<span class="g-pick is-target">${escapeHtml(word.text)}</span>`
+        : `<button type="button" class="g-pick" data-pick="${i}">${escapeHtml(word.text)}</button>`)).join('');
     }
     dots.forEach((dot, i) => { dot.className = i < index ? (results[i] ? 'is-right' : 'is-wrong') : i === index ? 'is-current' : ''; });
     card.focus({ preventScroll: true });
@@ -99,7 +99,7 @@ if (root) {
     chosen.push(mode === 'clue' ? `You tapped “${label}”.` : mode === 'type' ? `You chose ${label.toLowerCase()}.` : `You chose “${label}”.`);
 
     verdict.innerHTML = `${right ? ICON.right : ICON.wrong}<span>${right ? 'Correct!' : 'Not quite.'}</span>`;
-    verdict.className = `cc-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    verdict.className = `g-verdict ${right ? 'is-right' : 'is-wrong'}`;
     $('[data-meaning]').textContent = meaningSentence(item);
     $('[data-type-tag]').innerHTML = typeTagHtml(item.type);
     $('[data-note]').textContent = clueNote(item);
@@ -128,9 +128,9 @@ if (root) {
     $('[data-message]').textContent = resultMessage(score);
     const missed = round.map((question, i) => ({ question, i })).filter(({ i }) => !results[i]);
     $('[data-missed]').innerHTML = missed.length
-      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="cc-missed">${missed.map(({ question, i }) => {
+      ? `<h3>${missed.length === 1 ? 'The one you missed' : `The ${missed.length} you missed`}</h3><ol class="g-missed">${missed.map(({ question, i }) => {
         const { item } = question;
-        return `<li><p class="cc-sentence">${revealHtml(item)}</p><p>${escapeHtml(chosen[i])} ${escapeHtml(meaningSentence(item))} Clue type: ${escapeHtml(clueType(item.type).name.toLowerCase())}. ${escapeHtml(clueNote(item))}</p></li>`;
+        return `<li><p class="g-text">${revealHtml(item)}</p><p>${escapeHtml(chosen[i])} ${escapeHtml(meaningSentence(item))} Clue type: ${escapeHtml(clueType(item.type).name.toLowerCase())}. ${escapeHtml(clueNote(item))}</p></li>`;
       }).join('')}</ol>`
       : '';
     const link = `${location.origin}${location.pathname}?level=${level}&round=${seed}`;
@@ -152,7 +152,7 @@ if (root) {
     results = [];
     chosen = [];
     const info = LEVELS.find(item => item.id === level)!;
-    $('[data-level-name]').textContent = `${info.name} · ${info.grades}`;
+    $('[data-level-name]').textContent = `${info.name}, ${info.grades.toLowerCase()}`;
     $('[data-score]').textContent = '0';
     $('[data-streak]').textContent = '0';
     // For teachers' links and for testing: which round is on screen.

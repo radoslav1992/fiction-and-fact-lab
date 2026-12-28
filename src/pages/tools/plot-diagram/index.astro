@@ -2,7 +2,8 @@
 import Layout from '../../../layouts/Layout.astro';
 import PlotDiagramTool from '../../../components/plot-diagram/PlotDiagramTool.astro';
 import PlotDiagram from '../../../components/plot-diagram/PlotDiagram.astro';
-import ClassroomShare from '../../../components/ClassroomShare.astro';
+import ToolHead from '../../../components/ToolHead.astro';
+import ToolAbout from '../../../components/ToolAbout.astro';
 import NextLabs from '../../../components/NextLabs.astro';
 import LinkSnippet from '../../../components/LinkSnippet.astro';
 import Faq from '../../../components/Faq.astro';
@@ -67,18 +68,11 @@ const app = {
       window.addEventListener('hashchange', take, true);
     })();
   </script>
+  <ToolHead slug="plot-diagram" url={url} />
   <div class="wrap">
-    <div class="page-intro no-print">
-      <span class="eyebrow">Story mountain · Story structure</span>
-      <h1><span class="h1-line"><span class="hl">Plot Diagram</span></span> <span class="h1-line">Builder</span></h1>
-      <p class="lede">Build the plot diagram of any story on a story mountain. Type what happens in each of the five stages, from the exposition to the resolution, and watch the mountain fill in. Or practice first by sorting the events of {word(TALES.length)} well-known tales.</p>
-      <div class="page-actions">
-        <a class="btn" href="/tools/plot-diagram/activity/">Printable worksheet</a>
-        <ClassroomShare url={url} />
-      </div>
-    </div>
-
     <PlotDiagramTool />
+
+    <ToolAbout slug="plot-diagram">Build the plot diagram of any story on a story mountain. Type what happens in each of the five stages, from the exposition to the resolution, and watch the mountain fill in. Or practice first by sorting the events of {word(TALES.length)} well-known tales.</ToolAbout>
 
     <div class="no-print">
       <NextLabs heading="Keep going" items={[
@@ -119,7 +113,7 @@ const app = {
           <p>Put those events on the mountain and you have a plot diagram. The boxes follow the line from left to right, in the order the story is told.</p>
         </div>
         <PlotDiagram diagram={diagramFromTale(pigs)} caption={`The plot diagram of ${pigs.title}. ${pigs.tricky}`} />
-        <p><a class="tap" href={examplePath(pigs)}>Why each event of {pigs.title} sits where it does →</a></p>
+        <p><a class="tap" href={examplePath(pigs)}>Why each event of {pigs.title} sits where it does</a></p>
       </section>
 
       <section class="section">
@@ -192,7 +186,7 @@ const app = {
             <div class="card">
               <h3>{tale.title}</h3>
               <p class="muted">Climax: {climaxOf(tale).text}</p>
-              <p style="margin-top:auto"><a class="tap" href={examplePath(tale)}>See the plot diagram<span class="visually-hidden"> of {tale.title}</span> →</a><a class="tap" href={practicePath(tale)}>Sort the events<span class="visually-hidden"> of {tale.title}</span> →</a></p>
+              <p style="margin-top:auto"><a class="tap" href={examplePath(tale)}>See the plot diagram<span class="visually-hidden"> of {tale.title}</span></a><a class="tap" href={practicePath(tale)}>Sort the events<span class="visually-hidden"> of {tale.title}</span></a></p>
             </div>
           ))}
         </div>
