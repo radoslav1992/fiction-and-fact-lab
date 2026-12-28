@@ -158,7 +158,7 @@ const app = {
         <h2>Genre guide: {GENRES.length} kinds of writing</h2>
         <p>A genre is a kind of writing with its own features. Level 3 of the game asks you to name the genre. Fiction genres: {andList(genreNames('fiction'))}. Nonfiction genres: {andList(genreNames('nonfiction'))}. Poetry can be either. Each example below is a question from the game.</p>
       </div>
-      <div class="table-wrap fn-genres">
+      <div class="table-wrap stack fn-genres">
         <table>
           <thead><tr><th scope="col">Genre</th><th scope="col">What it is and what to look for</th><th scope="col">Example from the game</th></tr></thead>
           <tbody>
@@ -168,7 +168,7 @@ const app = {
                 <tr>
                   <th scope="row">{g.name}<br />{g.kind === 'either' ? <span class="muted">Either</span> : <Fragment set:html={tagHtml(g.kind)} />}</th>
                   <td>{g.about} <strong>Look for:</strong> {g.look}</td>
-                  <td class:list={{ 'is-poem': example.text.includes('\n') }}>{example.text}</td>
+                  <td data-th="Example" class:list={{ 'is-poem': example.text.includes('\n') }}>{example.text}</td>
                 </tr>
               );
             })}

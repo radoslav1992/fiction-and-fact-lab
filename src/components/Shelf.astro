@@ -89,6 +89,10 @@ const rows = [bays.slice(0, 2), bays.slice(2)];
     .bk-body { width: fit-content; }
     .shelf .sp-title { font-size: calc(var(--size) * .9 * var(--u)); }
     .shelf .sp-grades { width: 38px; height: 30px; }
+    /* Lying flat, the cords sit at the two ends, outside the title and the grade label. */
+    .shelf .sp-rules::before { --foot: 4px; } .shelf .sp-ribs::before { --foot: 2px; }
+    .shelf .sp-rules { padding-inline: 30px 22px; } .shelf .sp-ribs { padding-inline: 40px 32px; }
+    .shelf .sp-rules .sp-title, .shelf .sp-ribs .sp-title { margin-inline-end: 0; }
   }
 
   @media (min-width: 640px) {

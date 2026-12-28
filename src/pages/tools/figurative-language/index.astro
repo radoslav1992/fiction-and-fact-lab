@@ -110,12 +110,12 @@ const app = {
         <h2>How to tell them apart</h2>
         <p>Ask these questions about the sentence. The one you can answer “yes” names the kind of figurative language.</p>
       </div>
-      <div class="table-wrap fl-tell">
+      <div class="table-wrap stack fl-tell">
         <table>
           <thead><tr><th scope="col">Kind</th><th scope="col">Ask yourself</th><th scope="col">Signal</th><th scope="col">Example from the game</th></tr></thead>
           <tbody>
-            {figurative.map(device => <tr><th scope="row">{device.name}</th><td>{device.ask}</td><td>{device.signal}</td><td set:html={revealHtml(example(device))} /></tr>)}
-            <tr><th scope="row">{literal.name}</th><td>{literal.ask}</td><td>{literal.signal}</td><td set:html={revealHtml(lakeLiteral)} /></tr>
+            {figurative.map(device => <tr><th scope="row">{device.name}</th><td>{device.ask}</td><td data-th="Signal">{device.signal}</td><td set:html={revealHtml(example(device))} /></tr>)}
+            <tr><th scope="row">{literal.name}</th><td>{literal.ask}</td><td data-th="Signal">{literal.signal}</td><td set:html={revealHtml(lakeLiteral)} /></tr>
           </tbody>
         </table>
       </div>

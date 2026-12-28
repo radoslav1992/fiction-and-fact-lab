@@ -75,7 +75,7 @@
 .pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pd[data-showing='sort'] .pd-actions { display: none; }
 .pd-actions .btn { padding-inline: 16px; }
-.pd-actions .btn[aria-pressed='true'] { background: var(--yellow); }
+.pd-actions .btn[aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
 
 /* Build your own: the boxes to type in, and the diagram. */
 .pd-build { display: grid; gap: 24px; }

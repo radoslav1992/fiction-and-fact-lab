@@ -21,7 +21,7 @@ const LOOK = {
   'figurative-language': { tall: 406, thick: 62, lines: ['Figurative Language Game'], face: 'narrow', size: 39, bind: 'paper', cloth: INK.rust },
   'main-idea': { tall: 452, thick: 92, lines: ['Main Idea', 'and Details Game'], face: 'sans', size: 31, bind: 'paper', mark: true },
   'context-clues': { tall: 368, thick: 58, lines: ['Context Clues Game'], face: 'narrow', size: 43, bind: 'cloth', cloth: INK.sky, on: INK.navy },
-  'cause-and-effect': { tall: 424, thick: 74, lines: ['Cause and Effect Game'], face: 'italic', size: 28.5, bind: 'ribs', cloth: INK.deep },
+  'cause-and-effect': { tall: 440, thick: 74, lines: ['Cause and Effect Game'], face: 'italic', size: 26, bind: 'ribs', cloth: INK.deep },
   'fact-or-opinion': { tall: 396, thick: 66, lines: ['Fact or Opinion Game'], face: 'roman', size: 24, bind: 'label' },
   'parts-of-speech': { tall: 444, thick: 86, lines: ['Parts of Speech', 'Game'], face: 'roman', size: 33, bind: 'rules', mark: true },
   'word-builder': { tall: 412, thick: 92, lines: ['Prefix and Suffix', 'Word Builder'], face: 'sans', size: 28, bind: 'cloth', mark: true },

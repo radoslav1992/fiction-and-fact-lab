@@ -6,7 +6,8 @@
 .g-results h3 { margin: 26px 0 8px; }
 
 /* Level picker: three volumes of the same book, with the book's color down the spine. */
-.g-levels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.g-levels { display: grid; gap: 16px; }
+@media (min-width: 720px) { .g-levels { grid-template-columns: repeat(3, 1fr); } }
 .g-level { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 18px 14px 38px; border: 2px solid var(--ink); border-radius: 2px 5px 5px 2px; background: linear-gradient(to right, var(--book) 20px, var(--ink) 20px 22px, transparent 22px) #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .g-level:hover { background-color: var(--book-soft); }
 .g-level-name { font: 800 1.75rem/1.15 var(--font-display); letter-spacing: -.01em; }

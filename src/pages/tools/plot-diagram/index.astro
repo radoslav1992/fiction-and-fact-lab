@@ -94,7 +94,7 @@ const app = {
           <h2>The five stages of a plot diagram</h2>
           <p>Every stage has a job. Here are the five, with one worked example: {pigs.title}, {pigs.origin}, retold in our own words.</p>
         </div>
-        <div class="table-wrap pd-stage-table">
+        <div class="table-wrap stack pd-stage-table">
           <table>
             <thead><tr><th scope="col">Stage</th><th scope="col">What it is</th><th scope="col">In {pigs.title}</th></tr></thead>
             <tbody>
@@ -102,7 +102,7 @@ const app = {
                 <tr>
                   <th scope="row"><span class="pd-num" aria-hidden="true">{item.number}</span>{item.name}{item.also && <span class="muted"> ({item.also})</span>}</th>
                   <td>{item.definition}</td>
-                  <td>{eventsFor(pigs, item.id).map(event => event.text).join(' ')}</td>
+                  <td data-th={`In ${pigs.title}`}>{eventsFor(pigs, item.id).map(event => event.text).join(' ')}</td>
                 </tr>
               ))}
             </tbody>

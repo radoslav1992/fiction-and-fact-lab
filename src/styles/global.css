@@ -257,13 +257,23 @@ td.resources > a:not(.classroom-share) { display: inline-block; padding: 9px 0; 
 .passage p:last-child { margin-bottom: 0; }
 
 @media (max-width: 860px) {
-  .header-in { flex-direction: column; align-items: stretch; gap: 0; padding: 4px 16px 0; }
+  .header-in { flex-direction: column; align-items: stretch; gap: 0; padding: 4px 24px 0; }
   .brand { font-size: 1.12rem; }
   .main-nav { margin: 0 -8px; overflow-x: auto; scrollbar-width: none; }
   .main-nav::-webkit-scrollbar { display: none; }
   .main-nav a { flex: none; min-height: 44px; padding: 0 8px; border-width: 0 0 4px; font-size: 1rem; }
 }
+/* On a phone a table of sentences reads better as a list: one entry per row, cells under each other. */
+@media (max-width: 640px) {
+  .stack :is(table, tbody, tr, th, td) { display: block; min-width: 0; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tbody tr { padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+  .stack tbody :is(th, td) { padding: 3px 0; border: 0; }
+  .stack [data-th]::before { content: attr(data-th) ': '; font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
+}
 @media (max-width: 760px) {
+  .header-in { padding-inline: 16px; }
+  .footer { padding-inline: 16px; }
   body { font-size: 1.0625rem; }
   .wrap, .worksheet { padding-left: 16px; padding-right: 16px; }
   .page-intro { padding: 22px 0 24px; margin-bottom: 26px; }

@@ -93,7 +93,7 @@ const app = {
         <h2>Cause and effect signal words</h2>
         <p>A signal word joins a cause to its effect and tells you which is which. Learn what comes right after each one.</p>
       </div>
-      <div class="table-wrap ce-signals" style="max-width:920px">
+      <div class="table-wrap stack ce-signals" style="max-width:920px">
         <table>
           <thead><tr><th scope="col">Signal</th><th scope="col">Where the cause and the effect are</th><th scope="col">Example from the game</th></tr></thead>
           <tbody>{SIGNALS.map(signal => <tr><th scope="row" class="nowrap">{signal.label}</th><td>{signal.tip}</td><td class="ce-example" set:html={revealHtml(item(signal.example))} /></tr>)}</tbody>

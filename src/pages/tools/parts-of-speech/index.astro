@@ -70,10 +70,10 @@ const app = {
         <h2>The eight parts of speech</h2>
         <p>Every word in a sentence has a job. A part of speech is the name of that job. Grammar books usually list eight: noun, pronoun, verb, adjective, adverb, preposition, conjunction and interjection. This game has eight labels as well. Seven come from that list. The eighth is <strong>article</strong>, for the words a, an and the. Interjections, such as “wow” and “ouch”, are not in the game because they stand apart from the rest of a sentence.</p>
       </div>
-      <div class="table-wrap pos-parts">
+      <div class="table-wrap stack pos-parts">
         <table>
           <thead><tr><th scope="col">Part of speech</th><th scope="col">What it does</th><th scope="col">Examples from the game</th></tr></thead>
-          <tbody>{PARTS.map(part => <tr><th scope="row"><Fragment set:html={chipHtml(part.id)} /></th><td>{part.definition}</td><td>{examples(part.id)}</td></tr>)}</tbody>
+          <tbody>{PARTS.map(part => <tr><th scope="row"><Fragment set:html={chipHtml(part.id)} /></th><td>{part.definition}</td><td data-th="Examples">{examples(part.id)}</td></tr>)}</tbody>
         </table>
       </div>
     </section>
