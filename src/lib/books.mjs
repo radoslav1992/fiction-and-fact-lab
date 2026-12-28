@@ -25,7 +25,7 @@ const LOOK = {
   'fact-or-opinion': { tall: 396, thick: 66, lines: ['Fact or Opinion Game'], face: 'roman', size: 24, bind: 'label' },
   'parts-of-speech': { tall: 444, thick: 86, lines: ['Parts of Speech', 'Game'], face: 'roman', size: 33, bind: 'rules', mark: true },
   'word-builder': { tall: 412, thick: 92, lines: ['Prefix and Suffix', 'Word Builder'], face: 'sans', size: 28, bind: 'cloth', mark: true },
-  'reading-speed': { tall: 376, thick: 56, lines: ['Reading Speed Test'], face: 'narrow', size: 42, bind: 'ticks' },
+  'reading-speed': { tall: 376, thick: 64, lines: ['Reading Speed Test'], face: 'narrow', size: 41, bind: 'ticks' },
   'reading-level': { tall: 418, thick: 70, lines: ['Reading Level Checker'], face: 'roman', size: 23.5, bind: 'paper', mark: true },
 };
 
